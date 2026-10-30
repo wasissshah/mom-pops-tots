@@ -220,3 +220,84 @@ main .tribe .slick-slide {
 main .tribe .slick-slide.slick-active {
   opacity: 1; /* only the cards inside the container are shown at rest */
 }
+
+/* Event pages (.tribe.s2): the next cards stay visible past the container, cut only at the screen edge, like the design */
+main .tribe.s2 .slick-slide {
+  opacity: 1;
+}
+
+/* ---------- Page scrollbar: pink thumb on a white track ---------- */
+html::-webkit-scrollbar {
+  width: 12px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #fff;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: #F57483;
+  border-radius: 10px;
+  border: 2px solid #fff;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: #e8586a;
+}
+
+/* Firefox has no ::-webkit-scrollbar; the standard properties are inherited by inner scrollers, so only use them there */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: #F57483 #fff;
+  }
+}
+
+/* ---------- Event slider cards: long titles stay on one line and end with "..." ---------- */
+main .tribe.s2 .tribe__item h3.tribe__title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* e-magazine article body coming from the API as HTML */
+.emag-article__content--html h2,
+.emag-article__content--html h3,
+.emag-article__content--html h4 { margin: 2rem 0 0.6rem; color: #2f3e66; font-size: clamp(1.125rem, 1.15vw, 1.375rem); font-weight: 600; }
+.emag-article__content--html ul,
+.emag-article__content--html ol { margin: 0 0 1.5rem; padding-left: 1.5rem; }
+.emag-article__content--html li { margin-bottom: 0.6rem; }
+.emag-article__content--html img { max-width: 100%; height: auto; border-radius: 2rem; margin: 1rem 0 1.75rem; }
+.emag-article__content--html a { text-decoration: underline; }
+
+/* community cards: three social icons stay in one row, the button takes the rest */
+.community .tribe-card__actions > div { display: flex; flex: none; }
+.community .tribe-card__actions > .btn { flex: 1 1 0; min-width: 0; padding-inline: 1rem; white-space: nowrap; }
+
+/* phone input with a country dropdown inside (PhoneField) — the input keeps the page's own design */
+.phone-field { position: relative; flex: none; }
+main .cta .cta-banner__form .phone-field .form-control { padding-left: 7.6rem; }
+.phone-field__toggle {
+  position: absolute; top: 0; bottom: 0; left: 1rem; z-index: 1;
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0; border: 0; background: none; color: #586b95; font-size: 16px; cursor: pointer;
+}
+.phone-field__toggle::after { content: ""; width: 1px; height: 55%; margin-left: 0.4rem; background: rgba(88, 107, 149, 0.35); }
+.phone-field__flag { width: 1.5rem; height: 1.05rem; border-radius: 3px; flex: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08); }
+.phone-field__caret { width: 0.6rem; height: 0.4rem; flex: none; }
+.phone-field__panel {
+  position: absolute; top: calc(100% + 0.5rem); left: 0; z-index: 20; width: 100%;
+  padding: 0.4rem; border-radius: 1rem; background: #fff; box-shadow: 0 12px 30px rgba(88, 107, 149, 0.25);
+}
+.phone-field__search {
+  width: 100%; margin-bottom: 0.3rem; padding: 0.5rem 0.8rem; border: 1px solid rgba(88, 107, 149, 0.3);
+  border-radius: 0.7rem; color: #586b95; font-size: 15px; outline: none;
+}
+.phone-field__search:focus { border-color: #586b95; }
+.phone-field__list { max-height: 15rem; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.phone-field__list button {
+  display: flex; align-items: center; gap: 0.6rem; width: 100%; padding: 0.5rem 0.7rem;
+  border: 0; border-radius: 0.7rem; background: none; color: #586b95; font-size: 15px; text-align: left; cursor: pointer;
+}
+.phone-field__list button:hover, .phone-field__list button.is-active { background: #e8f0de; }
+.phone-field__name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.phone-field__code { opacity: 0.7; }

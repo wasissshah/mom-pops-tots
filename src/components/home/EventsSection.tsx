@@ -139,7 +139,7 @@ export default function EventsSection() {
         ) : hasApi && !hasEvents ? (
           <p className="text-center py-5">No events match this filter.</p>
         ) : (
-        <div className="row g-4">
+        <div className="row">
           <div className="col-lg-6">
             <article className="event-feature">
               <div className="event-feature__card">
@@ -167,27 +167,27 @@ export default function EventsSection() {
           <div className="col-lg-6">
             <div className="events__list">
               {eventListItems.map((item, i) => (
-                <Link className="event-item" href={detailHref(item.id)} key={i}>
-                  <div className="event-item__thumb"><img src={item.img} alt="" /><span className="tag">Event</span></div>
-                  <div className="event-item__body">
-                    <h4 className="event-item__title">{item.title}</h4>
-                    <hr className="divider-gradient" />
-                    <div className="event-item__foot">
-                      <div className="event-date">
-                        <strong>{item.day}</strong>
-                        <span>
+                  <Link className="event-item" href={detailHref(item.id)} key={i}>
+                    <div className="event-item__thumb"><img src={item.img} alt="" /><span className="tag">Event</span></div>
+                    <div className="event-item__body">
+                      <h4 className="event-item__title">{item.title}</h4>
+                      <hr className="divider-gradient" />
+                      <div className="event-item__foot">
+                        <div className="event-date">
+                          <strong>{item.day}</strong>
+                          <span>
                           {item.date.split("\n").map((line, li, arr) => (
-                            <div key={li}>
-                              {line}
-                              {li < arr.length - 1 && <br />}
-                            </div>
+                              <div key={li}>
+                                {line}
+                                {li < arr.length - 1 && <br />}
+                              </div>
                           ))}
                         </span>
+                        </div>
+                        <span className="link-arrow">Explore <img src="/assets/images/arrow-line-dark.svg" alt="" /></span>
                       </div>
-                      <span className="link-arrow">Explore <img src="/assets/images/arrow-line-dark.svg" alt="" /></span>
                     </div>
-                  </div>
-                </Link>
+                  </Link>
               ))}
             </div>
           </div>

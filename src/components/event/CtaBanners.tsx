@@ -1,9 +1,12 @@
 "use client";
 
-import SafeInput from "@/components/ui/SafeInput";
+import { useState } from "react";
+import PhoneField from "@/components/ui/PhoneField";
 import DoodleSection from "@/components/ui/DoodleSection";
 
 export default function CtaBanners() {
+  const [phone, setPhone] = useState("");
+
   return (
     <DoodleSection className="cta">
       <img className="doodle cta__doodle cta__doodle--moon" src="/assets/images/moon.svg" alt="" />
@@ -14,7 +17,13 @@ export default function CtaBanners() {
             <p>Get new events sent straight to your WhatsApp - no spam, just good family plans.</p>
           </div>
           <form className="cta-banner__form" onSubmit={(e) => e.preventDefault()}>
-            <SafeInput className="form-control" type="tel" placeholder="+971 6X XXX XXXX" aria-label="WhatsApp number" />
+            <PhoneField
+              aria-label="WhatsApp number"
+              placeholder="5X XXX XXXX"
+              maxLength={12}
+              value={phone}
+              onChange={setPhone}
+            />
             <button className="btn btn-primary btn-primary--green" type="submit">Sign up now</button>
           </form>
         </div>

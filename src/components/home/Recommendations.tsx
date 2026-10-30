@@ -16,7 +16,7 @@ const settings: Settings = {
   ],
 };
 
-export default function Recommendations() {
+export default function Recommendations({ autoplay = true }: { autoplay?: boolean }) {
   const [active, setActive] = useState(recommendationFilters[0]);
 
   return (
@@ -41,6 +41,7 @@ export default function Recommendations() {
         </div>
 
         <CardsCarousel
+          autoplay={autoplay}
           settings={settings}
           slideCount={recommendationsCards.length}
           sliderClassName="recommendations__slider"

@@ -62,6 +62,7 @@ export default function TribeSection({
       </div>
       <div className="container">
         <CardsCarousel
+          autoplay
           settings={settings}
           slideCount={items.length}
           sliderClassName="tribe__slider"
@@ -71,7 +72,7 @@ export default function TribeSection({
         >
           {items.map((item, i) => (
             <a className="tribe__item" href="#" key={i}>
-              <div className={`pebble-img pebble-img--${item.variant}`}><img src={item.img} alt="" /></div>
+              <div className={`pebble-img pebble-img--${item.variant}${item.shape ? ` pebble-img--${item.shape}` : ""}`}><img src={item.img} alt="" /></div>
               <h3 className="tribe__title">{item.title}</h3>
               {showMeta && <h5 className="tribe__title date">Saturday, 18 2026</h5>}
               {showMeta && (

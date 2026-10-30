@@ -2,7 +2,7 @@ export type NavLink = { label: string; href: string };
 
 export const mainNavLinks: NavLink[] = [
   { label: "Events", href: "/event" },
-  { label: "E-Magazine", href: "#" },
+  { label: "E-Magazine", href: "/e-magazine" },
   { label: "Community", href: "#" },
   { label: "Directory", href: "#" },
   { label: "Family Activities", href: "#" },
@@ -14,7 +14,7 @@ export const mainNavLinks: NavLink[] = [
 ];
 
 export const drawerNavLinks: NavLink[] = [
-  { label: "E-Magazine", href: "#" },
+  { label: "E-Magazine", href: "/e-magazine" },
   { label: "Events", href: "/event" },
   { label: "Family Offers", href: "#" },
   { label: "Community", href: "#" },

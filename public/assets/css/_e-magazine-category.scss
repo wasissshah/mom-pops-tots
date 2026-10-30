@@ -1,0 +1,88 @@
+// ==========================================================================
+// E-Magazine "All Articles" page
+// Paste at the VERY BOTTOM of style.scss (top level, after the last @media block).
+// ==========================================================================
+main {
+  .emag-heading {
+    position: relative;
+    isolation: isolate;
+    padding: 2.5rem 0 0;
+    &__text {
+      max-width: 40rem;
+      margin: -0.5rem auto 0;
+      color: $blue-dark;
+      font-size: clamp(0.875rem, 0.94vw, 1.125rem);
+      line-height: 1.6;
+    }
+    &__doodle {
+      z-index: -1;
+      &--left {
+        top: 7.5rem;
+        left: 8.6%;
+        width: 195px;
+      }
+      &--right {
+        top: 4.5rem;
+        left: 86%;
+        width: 125px;
+      }
+    }
+  }
+  .emag-listing {
+    position: relative;
+    padding: 1rem 0 3rem;
+    &__bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      margin-bottom: 2.5rem;
+    }
+    &__empty {
+      padding: 3rem 0;
+      color: $blue;
+    }
+    .emag-filters {
+      justify-content: flex-start;
+      margin-bottom: 0;
+      .emag-filter {
+        min-width: 10rem;
+        height: 44px;
+        --bs-btn-font-size: 0.875rem;
+        letter-spacing: 0.1em;
+      }
+    }
+  }
+  .emag-search {
+    display: block;
+    width: 100%;
+    max-width: 16.5rem;
+    margin: 0;
+    input {
+      width: 100%;
+      height: 46px;
+      padding: 0 1.25rem 0 3rem;
+      border: 0;
+      border-radius: 0;
+      background: url("../images/search-icon.svg") left 1.2rem center/18px no-repeat, url("../images/select-shape.svg") center/100% 100% no-repeat;
+      color: $blue-dark;
+      font-size: 1rem;
+      box-shadow: none;
+      filter: drop-shadow(0 6px 10px rgba($blue, 0.1));
+      -webkit-appearance: none;
+      appearance: none;
+      &::placeholder {
+        color: $blue;
+        opacity: 1;
+      }
+      &:focus {
+        outline: 0;
+      }
+      &::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+      }
+    }
+  }
+
+}

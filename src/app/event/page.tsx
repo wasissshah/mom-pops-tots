@@ -17,7 +17,7 @@ export default function EventPage() {
       <main>
         <FeaturedBanner />
         <FeaturedEvents />
-        <EventCalendar />
+        <EventCalendar />fa
         <TribeSection
           eyebrow="This Week"
           title="What's Happening In Your City"
@@ -25,6 +25,7 @@ export default function EventPage() {
           variant="s2"
           filterPlaceholder="Explore Your City"
           showMeta
+          cta={{ label: "View More" }}
         />
         <WhyEvents />
         <ActivitiesSection

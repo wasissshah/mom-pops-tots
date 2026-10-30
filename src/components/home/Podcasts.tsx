@@ -13,7 +13,7 @@ const settings: Settings = {
   ],
 };
 
-export default function Podcasts() {
+export default function Podcasts({ autoplay = true }: { autoplay?: boolean }) {
   return (
     <DoodleSection className="podcasts">
       <img className="doodle podcasts__doodle podcasts__doodle--camera" src="/assets/images/movie-camera.svg" alt="" />
@@ -25,6 +25,7 @@ export default function Podcasts() {
         </div>
 
         <CardsCarousel
+          autoplay={autoplay}
           settings={settings}
           slideCount={podcasts.length}
           sliderClassName="podcasts__slider"

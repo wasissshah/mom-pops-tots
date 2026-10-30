@@ -50,43 +50,47 @@ export const heroSlides = [
 export type TribeItem = {
   img: string;
   variant: "blue" | "yellow" | "green" | "pink";
+  shape?: "s1" | "s2"; // other pebble shape (pebble-s2.svg)
   title: string;
   text?: string;
+  date?: string; // event cards: date line, place and tag under the title
+  place?: string;
+  tag?: string;
 };
 
 export const tribeItems: TribeItem[] = [
-  { img: "/assets/images/img1.jpg", variant: "blue", title: "Find Your Tribe Zone", text: "Connect with families sharing your culture and interests" },
-  { img: "/assets/images/img2.jpg", variant: "yellow", title: "Start Your Journey", text: "Get curated guides based on your child's age or family phase" },
-  { img: "/assets/images/hero2.jpg", variant: "green", title: "Claim Your Pack", text: "Access exclusive Sample Packs based on your family's needs" },
-  { img: "/assets/images/hero3.jpg", variant: "pink", title: "Find Your Tribe Zone", text: "Connect with families sharing your culture and interests" },
-  { img: "/assets/images/img1.jpg", variant: "blue", title: "Find Your Tribe Zone", text: "Connect with families sharing your culture and interests" },
-  { img: "/assets/images/img2.jpg", variant: "yellow", title: "Start Your Journey", text: "Get curated guides based on your child's age or family phase" },
-  { img: "/assets/images/hero2.jpg", variant: "green", title: "Claim Your Pack", text: "Access exclusive Sample Packs based on your family's needs" },
-  { img: "/assets/images/hero3.jpg", variant: "pink", title: "Find Your Tribe Zone", text: "Connect with families sharing your culture and interests" },
+  { img: "/assets/images/img1.jpg", variant: "blue", shape: "s1", title: "Find Your Tribe Zone", text: "Connect with families sharing your culture and interests" },
+  { img: "/assets/images/img2.jpg", variant: "yellow", shape: "s1", title: "Start Your Journey", text: "Get curated guides based on your child's age or family phase" },
+  { img: "/assets/images/hero2.jpg", variant: "green", shape: "s2", title: "Claim Your Pack", text: "Access exclusive Sample Packs based on your family's needs" },
+  { img: "/assets/images/hero3.jpg", variant: "pink", shape: "s1", title: "Find Your Tribe Zone", text: "Connect with families sharing your culture and interests" },
+  { img: "/assets/images/img1.jpg", variant: "blue", shape: "s1", title: "Find Your Tribe Zone", text: "Connect with families sharing your culture and interests" },
+  { img: "/assets/images/img2.jpg", variant: "yellow", shape: "s1", title: "Start Your Journey", text: "Get curated guides based on your child's age or family phase" },
+  { img: "/assets/images/hero2.jpg", variant: "green", shape: "s2", title: "Claim Your Pack", text: "Access exclusive Sample Packs based on your family's needs" },
+  { img: "/assets/images/hero3.jpg", variant: "pink", shape: "s1", title: "Find Your Tribe Zone", text: "Connect with families sharing your culture and interests" },
 ];
 
 export const activityTribeItems: TribeItem[] = [
-  { img: "/assets/images/img1.jpg", variant: "blue", title: "Café Meetups" },
-  { img: "/assets/images/img2.jpg", variant: "yellow", title: "Storytelling Mornings" },
-  { img: "/assets/images/hero2.jpg", variant: "green", title: "Parenting Circles" },
-  { img: "/assets/images/hero3.jpg", variant: "pink", title: "Masterclasses" },
-  { img: "/assets/images/img1.jpg", variant: "blue", title: "Play Zones" },
-  { img: "/assets/images/img1.jpg", variant: "blue", title: "Café Meetups" },
-  { img: "/assets/images/img2.jpg", variant: "yellow", title: "Storytelling Mornings" },
-  { img: "/assets/images/hero2.jpg", variant: "green", title: "Parenting Circles" },
-  { img: "/assets/images/hero3.jpg", variant: "pink", title: "Masterclasses" },
-  { img: "/assets/images/img1.jpg", variant: "blue", title: "Play Zones" },
+  { img: "/assets/images/img1.jpg", variant: "yellow", shape: "s1", title: "Café Meetups" },
+  { img: "/assets/images/img2.jpg", variant: "green", shape: "s1", title: "Storytelling Mornings" },
+  { img: "/assets/images/hero2.jpg", variant: "pink", shape: "s1", title: "Parenting Circles" },
+  { img: "/assets/images/hero3.jpg", variant: "yellow", shape: "s1", title: "Masterclasses" },
+  { img: "/assets/images/img1.jpg", variant: "green", shape: "s1", title: "Play Zones" },
+  { img: "/assets/images/img1.jpg", variant: "yellow", shape: "s1", title: "Café Meetups" },
+  { img: "/assets/images/img2.jpg", variant: "green", shape: "s1", title: "Storytelling Mornings" },
+  { img: "/assets/images/hero2.jpg", variant: "pink", shape: "s1", title: "Parenting Circles" },
+  { img: "/assets/images/hero3.jpg", variant: "yellow", shape: "s1", title: "Masterclasses" },
+  { img: "/assets/images/img1.jpg", variant: "green", shape: "s1", title: "Play Zones" },
 ];
 
 export const cityEventItems: TribeItem[] = [
-  { img: "/assets/images/img1.jpg", variant: "blue", title: "Mommy & Me Playdate" },
-  { img: "/assets/images/img2.jpg", variant: "yellow", title: "Mommy & Me Playdate" },
-  { img: "/assets/images/hero2.jpg", variant: "green", title: "Mommy & Me Playdate" },
-  { img: "/assets/images/hero3.jpg", variant: "pink", title: "Mommy & Me Playdate" },
-  { img: "/assets/images/img1.jpg", variant: "blue", title: "Mommy & Me Playdate" },
-  { img: "/assets/images/img2.jpg", variant: "yellow", title: "Mommy & Me Playdate" },
-  { img: "/assets/images/hero2.jpg", variant: "green", title: "Mommy & Me Playdate" },
-  { img: "/assets/images/hero3.jpg", variant: "pink", title: "Mommy & Me Playdate" },
+  { img: "/assets/images/img1.jpg", variant: "yellow", shape: "s1", title: "Mommy & Me Playdate", date: "Saturday, 18 2026", place: "Jumeirah Beach Park", tag: "Deira" },
+  { img: "/assets/images/img2.jpg", variant: "green", shape: "s1", title: "Sensory Play Hour", date: "Saturday, 18 2026", place: "School Readiness Talk", tag: "Deira" },
+  { img: "/assets/images/hero2.jpg", variant: "pink", shape: "s1", title: "Playground Meetup", date: "Saturday, 18 2026", place: "Safa Park, Downtown", tag: "Deira" },
+  { img: "/assets/images/hero3.jpg", variant: "yellow", shape: "s1", title: "The Wellness Room Open Day", date: "Saturday, 18 2026", place: "City Walk Library", tag: "Deira" },
+  { img: "/assets/images/img1.jpg", variant: "pink", shape: "s1", title: "Mommy & Me Playdate", date: "Saturday, 18 2026", place: "Jumeirah Beach Park", tag: "Deira" },
+  { img: "/assets/images/img2.jpg", variant: "green", shape: "s1", title: "Sensory Play Hour", date: "Saturday, 18 2026", place: "School Readiness Talk", tag: "Deira" },
+  { img: "/assets/images/hero2.jpg", variant: "yellow", shape: "s1", title: "Playground Meetup", date: "Saturday, 18 2026", place: "Safa Park, Downtown", tag: "Deira" },
+  { img: "/assets/images/hero3.jpg", variant: "pink", shape: "s1", title: "The Wellness Room Open Day", date: "Saturday, 18 2026", place: "City Walk Library", tag: "Deira" },
 ];
 
 export type FeaturedEvent = {

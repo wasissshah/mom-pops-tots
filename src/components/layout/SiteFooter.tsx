@@ -11,7 +11,7 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="container">
         <div className="row">
-          <div className="col-sm-12 col-lg-3">
+          <div className="col-sm-12 col-lg-2">
             <img className="footer-logo" src="/assets/images/logo.jpg" alt="Moms Pops Tots" />
             <p className="footer-tagline">Connecting Families, Enriching Lives.</p>
             <p className="footer-about">
@@ -35,7 +35,7 @@ export default function SiteFooter() {
         </div>
 
         <div className="row mt-5">
-          <div className="col-lg-5 offset-lg-3">
+          <div className="col-lg-5 offset-lg-2">
             <form className="footer-newsletter mb-4 mb-lg-0">
               <h5 className="footer-title">Get valuable updates &amp; insights</h5>
               <div className="footer-newsletter__field">
@@ -54,6 +54,7 @@ export default function SiteFooter() {
               <a className="social-pebble social-pebble--pink" href="#" aria-label="Instagram"><img src="/assets/images/instagram.svg" alt="" width={20} height={20} /></a>
               <a className="social-pebble social-pebble--blue" href="#" aria-label="Facebook"><img src="/assets/images/facebook.svg" alt="" width={20} height={20} /></a>
               <a className="social-pebble social-pebble--green" href="#" aria-label="WhatsApp"><img src="/assets/images/whatsapp.svg" alt="" width={20} height={20} /></a>
+              <a className="social-pebble social-pebble--yellow" href="#" aria-label="LinkedIn"><img src="/assets/images/linkedin.svg" alt="" width={20} height={20} /></a>
             </div>
           </div>
         </div>

@@ -2,7 +2,7 @@ import { featureItems } from "@/data/home";
 
 export default function WhyEvents() {
   return (
-    <section className="why-events">
+    <section className="why-events mb-5">
       <div className="container">
         <div className="row align-items-center g-4">
           <div className="col-lg-6">
@@ -18,7 +18,7 @@ export default function WhyEvents() {
             <a className="btn btn-primary" href="#">Learn more</a>
           </div>
           <div className="col-lg-6">
-            <div className="row g-4">
+            <div className="row g-5">
               {featureItems.map((item) => (
                 <div className="col-6" key={item.label}>
                   <div className="feature-item">

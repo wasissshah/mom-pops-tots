@@ -69,6 +69,7 @@ export default function Vote() {
         </div>
 
         <CardsCarousel
+          autoplay
           settings={settings}
           slideCount={voteCards.length}
           sliderClassName="vote__slider"

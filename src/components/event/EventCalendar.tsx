@@ -76,8 +76,10 @@ function CalendarView({ groups, legend }: { groups: Group[]; legend: LegendItem[
     const list = listRef.current;
     const el = groupRefs.current.get(key);
     if (!list || !el) return;
-    ignoreScrollUntil.current = Date.now() + 150; // don't let the scroll handler fight this jump
-    list.scrollTo({ top: el.offsetTop });
+    // animated scroll; the scroll handler is paused until the animation ends (scrollend, or 1s at most)
+    ignoreScrollUntil.current = Date.now() + 1000;
+    list.addEventListener("scrollend", () => (ignoreScrollUntil.current = 0), { once: true });
+    list.scrollTo({ top: el.offsetTop, behavior: "smooth" });
     setSelectedKey(key);
   }
 
@@ -151,7 +153,7 @@ function CalendarView({ groups, legend }: { groups: Group[]; legend: LegendItem[
             <div className="calendar__list" ref={listRef} onScroll={onScroll}>
               {groups.length === 0 && <h3>No upcoming events</h3>}
               {groups.map((group) => (
-                  <div
+                  <div className="mb-4"
                       key={group.key}
                       ref={(el) => {
                         if (el) groupRefs.current.set(group.key, el);

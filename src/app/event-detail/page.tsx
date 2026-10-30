@@ -1,7 +1,7 @@
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import EventDetailView from "@/components/event-detail/EventDetailView";
-import TribeSection from "@/components/home/TribeSection";
+import TribeSection from "@/components/event-detail/TribeSection";
 import CtaBanners from "@/components/event/CtaBanners";
 import Advertising from "@/components/home/Advertising";
 import { activityTribeItems } from "@/data/home";

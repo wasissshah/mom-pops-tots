@@ -47,6 +47,27 @@ export type HomeEventsSection = {
   more: string; // "/api/v1/events"
 };
 
+export type HomeMagazineArticle = {
+  id: number;
+  slug: string;
+  title: string;
+  summary: string | null;
+  cover_image: { url: string; width: number; height: number } | null;
+  author: { id: number; slug: string; name: string; tag_line: string | null; photo: string | null } | null;
+  categories: { id: number; name: string; slug: string }[];
+  tags: string[];
+  published_at: string | null;
+  updated_at: string | null;
+  views: number;
+};
+
+// The whole "magazine" section: articles + category filter list + API path of the full list
+export type HomeMagazineSection = {
+  items: HomeMagazineArticle[];
+  filters: { categories: { id: number; name: string; slug: string }[] };
+  more: string; // "/api/v1/magazines"
+};
+
 type HomeSection = { key: string; items: unknown[]; [extra: string]: unknown };
 type HomeResponse = { data: { sections: HomeSection[]; ads?: HomeAd[] } };
 
@@ -80,6 +101,8 @@ async function getFullSection<T>(sectionKey: string, params?: HomeParams): Promi
 // ---------- public functions ----------
 export const getHomeBanners = (params?: HomeParams) => getSection<HomeBanner>("banners", params);
 export const getHomeEvents = (params?: HomeParams) => getFullSection<HomeEventsSection>("events", params);
+
+export const getHomeMagazine = (params?: HomeParams) => getFullSection<HomeMagazineSection>("magazine", params);
 
 // Advertising banners (top-level "ads" of the home response), lowest `order` first
 export async function getHomeAds(params?: HomeParams): Promise<HomeAd[]> {

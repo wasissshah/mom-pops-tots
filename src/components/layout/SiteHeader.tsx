@@ -22,7 +22,7 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header className="site-header">
+      <header className="site-header position-fixed w-100 bg-white z-3">
         <div className="container">
           <div className="header-top">
             <div className="header-left">
@@ -69,7 +69,7 @@ export default function SiteHeader() {
             </div>
 
             <Link className="header-logo" href="/">
-              <img src="/assets/images/logo.jpg" alt="Moms Pops Tots" />
+              <img src="/assets/images/logo.png" alt="Moms Pops Tots" />
             </Link>
 
             <div className="header-right">
@@ -100,7 +100,7 @@ export default function SiteHeader() {
                 <img src="/assets/images/cycle-icon.svg" alt="" width={19} height={22} />
               </button>
               <div className="dropdown divider-start d-none d-md-block">
-                <button className="icon-btn dropdown-toggle dropdown-toggle-brand" type="button" data-bs-toggle="dropdown" aria-expanded="false">{currentLang}</button>
+                <button className="icon-btn dropdown-toggle dropdown-toggle-brand pe-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">{currentLang}</button>
                   <ul className="dropdown-menu dropdown-menu-brand dropdown-menu-end">
                     {languagesLoading ? <DropdownSkeleton rows={3} /> : languages.map((l) => (
                       <li key={l}>

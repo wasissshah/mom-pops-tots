@@ -35,11 +35,11 @@ export default function Home() {
         />
         <EventsSection />
         <Magazine />
-        <Offers />
+        <Offers autoplay />
         <Community />
         <Directory />
-        <Recommendations />
-        <Podcasts />
+        <Recommendations autoplay />
+        <Podcasts autoplay />
         <Vote />
         <Advertising withDoodle />
         <Knowledge />

@@ -9,7 +9,7 @@ const settings: Settings = {
   responsive: [{ breakpoint: 992, settings: { slidesToShow: 1, slidesToScroll: 1 } }],
 };
 
-export default function Offers() {
+export default function Offers({ autoplay = true }: { autoplay?: boolean }) {
   return (
     <DoodleSection className="offers">
       <img className="doodle offers__doodle offers__doodle--card" src="/assets/images/card.svg" alt="" />
@@ -20,6 +20,7 @@ export default function Offers() {
         </div>
 
         <CardsCarousel
+          autoplay={autoplay}
           settings={settings}
           slideCount={offers.length}
           sliderClassName="offers__slider"

@@ -20,7 +20,7 @@ type TribeSectionProps = {
 };
 
 const settings: Settings = {
-  slidesToShow: 4,
+  slidesToShow: 4.5,
   infinite: false,
   responsive: [
     { breakpoint: 1200, settings: { slidesToShow: 3 } },
@@ -42,7 +42,8 @@ export default function TribeSection({
 
   const body = (
     <>
-      <div className="container">
+      <img className="doodle tribe__doodle tribe__doodle--sun" src="/assets/images/sun.svg" alt="" />
+      <div className="container mt-5">
         {(eyebrow || title) && (
           <div className="text-center">
             {eyebrow && <span className="section-eyebrow d-block">{eyebrow}</span>}
@@ -68,7 +69,7 @@ export default function TribeSection({
         >
           {items.map((item, i) => (
             <a className="tribe__item" href="#" key={i}>
-              <div className={`pebble-img pebble-img--${item.variant}`}><img src={item.img} alt="" /></div>
+              <div className={`pebble-img pebble-img--${item.variant}${item.shape ? ` pebble-img--${item.shape}` : ""}`}><img src={item.img} alt="" /></div>
               <h3 className="tribe__title">{item.title}</h3>
               {showMeta && <h5 className="tribe__title date">Saturday, 18 2026</h5>}
               {showMeta && (
@@ -94,5 +95,5 @@ export default function TribeSection({
     return <DoodleSection className={sectionClassName}>{body}</DoodleSection>;
   }
 
-  return <section className={sectionClassName}>{body}</section>;
+  return <DoodleSection className={sectionClassName}>{body}</DoodleSection>;
 }

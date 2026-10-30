@@ -27,6 +27,7 @@ export default function Directory() {
         </div>
 
         <CardsCarousel
+          autoplay
           settings={settings}
           slideCount={businesses.length}
           sliderClassName="directory__slider"
@@ -43,8 +44,9 @@ export default function Directory() {
                 <p className={`business-card__category category--${biz.categoryColor}`}>{biz.category}</p>
                 <p className="business-card__location">Oman<br /><span className={`location--${biz.categoryColor}`}>Muscat</span></p>
                 <div className="business-card__links">
-                  <a className="social-pebble social-pebble--blue" href="#" aria-label="Website"><img src="/assets/images/icon-globe.svg" alt="" width={20} height={20} /></a>
-                  <a className="social-pebble social-pebble--instagram" href="#" aria-label="Instagram"><img src="/assets/images/instagram.svg" alt="" width={20} height={20} /></a>
+                  <a className="social-pebble social-pebble--pink" href="#" aria-label="Instagram"><img src="/assets/images/instagram.svg" alt="" width={20} height={20} /></a>
+                  <a className="social-pebble social-pebble--blue" href="#" aria-label="Facebook"><img src="/assets/images/facebook.svg" alt="" width={20} height={20} /></a>
+                  <a className="social-pebble social-pebble--green" href="#" aria-label="WhatsApp"><img src="/assets/images/whatsapp.svg" alt="" width={20} height={20} /></a>
                 </div>
               </article>
             </div>

@@ -20,14 +20,14 @@ export default function Knowledge() {
             <div className="row g-4">
               <div className="col-md-6">
                 <a className="knowledge__item" href="#">
-                  <div className="pebble-img pebble-img--green"><img src="/assets/images/hero1.jpg" alt="" /></div>
+                  <div className="pebble-img pebble-img--green pebble-img--s2"><img src="/assets/images/hero1.jpg" alt="" /></div>
                   <span className="knowledge__title">Dedicated Homeschooling</span>
                   <span className="knowledge__subtitle">Dedicated Homeschooling &amp;<br /> Education Hub</span>
                 </a>
               </div>
               <div className="col-md-6">
                 <a className="knowledge__item" href="#">
-                  <div className="pebble-img pebble-img--green">
+                  <div className="pebble-img pebble-img--green pebble-img--s1">
                     <img src="/assets/images/hero3.jpg" alt="" />
                     <span className="knowledge__play"><img src="/assets/images/play-icon-outline.svg" alt="" width={14} height={14} /></span>
                   </div>

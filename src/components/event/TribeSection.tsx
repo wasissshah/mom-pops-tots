@@ -20,7 +20,7 @@ type TribeSectionProps = {
 };
 
 const settings: Settings = {
-  slidesToShow: 4,
+  slidesToShow: 4.5,
   infinite: false,
   responsive: [
     { breakpoint: 1200, settings: { slidesToShow: 3 } },
@@ -67,22 +67,22 @@ export default function TribeSection({
         <CardsCarousel
           settings={settings}
           slideCount={items.length}
-          sliderClassName="tribe__slider"
+          sliderClassName="tribe__slider s2"
           dotsClassName="tribe__dots"
           prevClassName="tribe__prev"
           nextClassName="tribe__next"
         >
           {items.map((item, i) => (
             <a className="tribe__item" href="#" key={i}>
-              <div className={`pebble-img pebble-img--${item.variant}`}><img src={item.img} alt="" /></div>
+              <div className={`pebble-img pebble-img--${item.variant}${item.shape ? ` pebble-img--${item.shape}` : ""}`}><img src={item.img} alt="" /></div>
               <h3 className="tribe__title">{item.title}</h3>
-              {showMeta && <h5 className="tribe__title date">Saturday, 18 2026</h5>}
+              {showMeta && <h5 className="tribe__title date">{item.date ?? "Saturday, 18 2026"}</h5>}
               {showMeta && (
                 <p className="tribe__text d-flex justify-content-center align-items-center gap-1">
-                  <img src="/assets/images/pin-icon.svg" alt="" /> Jumeirah Beach Park
+                  <img src="/assets/images/pin-icon.svg" alt="" /> {item.place ?? "Jumeirah Beach Park"}
                 </p>
               )}
-              {showMeta && <span className="tag tag--green">Deira</span>}
+              {showMeta && <span className="tag tag--green">{item.tag ?? "Deira"}</span>}
               {!showMeta && item.text && <p className="tribe__text">{item.text}</p>}
             </a>
           ))}

@@ -25,6 +25,7 @@ export default function Tools() {
         </div>
 
         <CardsCarousel
+          autoplay
           settings={settings}
           slideCount={tools.length}
           sliderClassName="tools__grid tools__slider"

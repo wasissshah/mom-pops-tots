@@ -16,75 +16,58 @@ $green-light: #EAF1DF;
 $grey-light: #F5F7FA;
 $off-white: #FEFDFB;
 $white: #fff;
+
 @font-face {
-  font-family: "SF Pro Display";
-  src: url("../fonts/SFPRODISPLAYULTRALIGHTITALIC.OTF") format("opentype");
-  font-weight: 200;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "SF Pro Display";
-  src: url("../fonts/SFPRODISPLAYTHINITALIC.OTF") format("opentype");
-  font-weight: 100;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "SF Pro Display";
-  src: url("../fonts/SFPRODISPLAYLIGHTITALIC.OTF") format("opentype");
+  font-family: "SF Pro";
+  src: url("../fonts/San-Francisco-Pro-Fonts-master/SF-Pro-Text-Light.otf") format("opentype");
   font-weight: 300;
-  font-style: italic;
+  font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "SF Pro Display";
-  src: url("../fonts/SFPRODISPLAYREGULAR.OTF") format("opentype");
+  font-family: "SF Pro";
+  src: url("../fonts/San-Francisco-Pro-Fonts-master/SF-Pro-Text-Regular.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "SF Pro Display";
-  src: url("../fonts/SFPRODISPLAYMEDIUM.OTF") format("opentype");
+  font-family: "SF Pro";
+  src: url("../fonts/San-Francisco-Pro-Fonts-master/SF-Pro-Text-Medium.otf") format("opentype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "SF Pro Display";
-  src: url("../fonts/SFPRODISPLAYSEMIBOLDITALIC.OTF") format("opentype");
+  font-family: "SF Pro";
+  src: url("../fonts/San-Francisco-Pro-Fonts-master/SF-Pro-Text-Semibold.otf") format("opentype");
   font-weight: 600;
-  font-style: italic;
+  font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "SF Pro Display";
-  src: url("../fonts/SFPRODISPLAYBOLD.OTF") format("opentype");
+  font-family: "SF Pro";
+  src: url("../fonts/San-Francisco-Pro-Fonts-master/SF-Pro-Text-Bold.otf") format("opentype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "SF Pro Display";
-  src: url("../fonts/SFPRODISPLAYHEAVYITALIC.OTF") format("opentype");
+  font-family: "SF Pro";
+  src: url("../fonts/San-Francisco-Pro-Fonts-master/SF-Pro-Text-Heavy.otf") format("opentype");
   font-weight: 800;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "SF Pro Display";
-  src: url("../fonts/SFPRODISPLAYBLACK.otf") format("opentype");
-  font-weight: 800;
-  font-style: italic;
+  font-style: normal;
   font-display: swap;
 }
 body {
-  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: "SF Pro", sans-serif;
+}
+.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
 }
 .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
   max-width: 100%;
-  padding: 0 70px;
+  padding: 0 65px;
 }
 .btn-primary {
   --bs-btn-color: #fff;
@@ -107,12 +90,24 @@ body {
   justify-content: center;
   min-width: 268px;
   height: 60px;
-  background: url("../images/btn-shape-pink.svg") center/100% 100% no-repeat;
+  --btn-shape: url("../images/btn-shape-pink.svg");
+  position: relative;
+  isolation: isolate;
+  background: none;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
   line-height: 1;
-  gap: 0.5rem;
+  gap: 10px;
   white-space: nowrap;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--btn-shape) center/100% 100% no-repeat;
+  }
+  &:hover::before, &:focus::before, &:focus-visible::before {
+    transform: scaleX(-1);
+  }
   &:hover {
     color: #fff;
     filter: brightness(0.95);
@@ -123,19 +118,22 @@ body {
     outline-offset: 3px;
   }
   &--green {
-    background-image: url("../images/btn-shape-green.svg");
+    --btn-shape: url("../images/btn-shape-green.svg");
   }
   &--blue {
-    background-image: url("../images/btn-shape-blue.svg");
+    --btn-shape: url("../images/btn-shape-blue.svg");
   }
   &--yellow {
     --bs-btn-color: #{$blue-dark};
     --bs-btn-hover-color: #{$blue-dark};
-    background-image: url("../images/btn-shape-yellow.svg");
+    --btn-shape: url("../images/btn-shape-yellow.svg");
     &:hover {
       color: $blue-dark;
     }
   }
+}
+.btn-primary-md {
+  --btn-shape: url("../images/btn-shape-pink-md.svg");
 }
 .btn-brand-outline {
   --bs-btn-color: #{$blue};
@@ -172,8 +170,8 @@ body {
   }
 }
 .btn-blob {
-  width: 75px;
-  height: 78px;
+  width: 63px;
+  height: 63px;
   padding: 0;
   border: 0;
   background: url("../images/menu-bg.svg") center/90% 100% no-repeat;
@@ -181,6 +179,9 @@ body {
   align-items: center;
   justify-content: center;
   transition: filter 0.2s;
+  img {
+    width: 24px;
+  }
   &:hover, &:focus-visible {
     filter: brightness(0.95);
   }
@@ -226,6 +227,16 @@ body {
     background: $pink;
   }
 }
+.pebble-img--s1,
+.pebble-img--s1 img {
+  -webkit-mask: url("../images/pebble-s1.svg") center/100% 100% no-repeat;
+  mask: url("../images/pebble-s1.svg") center/100% 100% no-repeat;
+}
+.pebble-img--s2,
+.pebble-img--s2 img {
+  -webkit-mask: url("../images/pebble-s2.svg") center/100% 100% no-repeat;
+  mask: url("../images/pebble-s2.svg") center/100% 100% no-repeat;
+}
 .article-meta {
   display: flex;
   gap: 1rem;
@@ -252,7 +263,7 @@ body {
   border-radius: 10px 5rem 10px 10px;
   object-fit: cover;
   &--pink {
-    border: 8px solid $pink;
+    border: 10px solid $pink;
     border-radius: 1.5rem 10rem 1.5rem 1.5rem;
   }
 }
@@ -282,7 +293,7 @@ body {
     padding: 1.1rem 0.5rem 0.8rem;
     .article-meta {
       margin-bottom: 0.5rem;
-      font-size: 0.8rem;
+      font-size:13px;
     }
     .divider-gradient {
       margin: 1.1rem 0 0.9rem;
@@ -298,15 +309,15 @@ body {
   .article-title {
     margin-bottom: 1.5rem;
     overflow: hidden;
-    font-size: 1.375rem;
+    font-size: 24px;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
   .article-text {
-    font-size: 1.2rem;
+    font-size: 18px;
   }
   .link-arrow {
-    font-size: 1rem;
+    font-size: 18px;
     font-weight: 500;
     letter-spacing: 0.15em;
     align-items: center;
@@ -321,7 +332,7 @@ body {
     margin-bottom: 1.5rem;
     &:before {
       content: "";
-      border: $yellow 1px solid;
+      border: $yellow 2px solid;
       position: absolute;
       left: 0.6rem;
       right: 0.6rem;
@@ -339,11 +350,14 @@ body {
       border-radius: 18px;
       border-top-right-radius: 80px;
     }
+    .tag {
+      font-size: 16px;
+    }
   }
   &__status {
     position: absolute;
-    top: 1.2rem;
-    left: 1.2rem;
+    top: 18px;
+    left: 18px;
     background: $green-light !important;
   }
   &__date {
@@ -387,7 +401,7 @@ body {
     white-space: nowrap;
   }
   &__text {
-    font-size: 1.2rem;
+    font-size: 18px;
     margin-bottom: 0.75rem;
   }
   &__place {
@@ -395,12 +409,13 @@ body {
     align-items: center;
     gap: 0.4rem;
     margin: 0;
-    color: $pink;
     font-size: 1rem;
+    color: $blue-dark;
     svg {
+      color: $pink;
       flex: none;
-      width: 1.2rem;
-      height: 1.2rem;
+      width: 18px;
+      height: 18px;
     }
   }
 }
@@ -452,6 +467,12 @@ body {
     animation: doodle-in 1s ease var(--doodle-delay, 0s) forwards, doodle-float var(--doodle-float, 6s) ease-in-out calc(1s + var(--doodle-delay, 0s)) infinite;
   }
 }
+.text-truncate-l2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 .tag {
   display: inline-flex;
   align-items: center;
@@ -460,7 +481,7 @@ body {
   border-radius: 50rem;
   background: $cream;
   color: $blue-dark;
-  font-size: 0.625rem;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
   svg {
@@ -476,15 +497,16 @@ body {
   }
 }
 .chip {
-  padding: 0.5rem 1.8rem;
+  padding: 8px 40px;
   border: 1px solid $pink;
   border-radius: 50rem;
   background: #fff;
   color: $blue-dark;
-  font-size: 0.7rem;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1rem;
+  font-weight: 700;
   &.is-active {
     background: $cream;
   }
@@ -531,16 +553,16 @@ body {
 .slot {
   display: block;
   padding: 0.55rem 0.9rem;
-  border: 1px solid $green;
+  border: 1px solid #128C7E;
   border-radius: 8px;
-  background: #fff;
-  color: $green-deep;
-  font-size: 0.6875rem;
+  background: #F7FAF4;
+  color: #008236;
+  font-size: 18px;
   font-weight: 700;
   small {
     display: block;
     margin-top: 0.15rem;
-    font-size: 0.625rem;
+    font-size: 16px;
     font-weight: 400;
   }
   &--full {
@@ -558,7 +580,7 @@ body {
   border-radius: 8px;
   background: #fff;
   color: $blue;
-  font-size: 0.9rem;
+  font-size: 18px;
   cursor: pointer;
   &__text {
     flex: 1;
@@ -591,7 +613,7 @@ body {
   .form-label {
     margin-bottom: 0.25rem;
     color: $blue-dark;
-    font-size: 0.75rem;
+    font-size: 18px;
     font-weight: 500;
   }
   .form-control, .form-select {
@@ -600,7 +622,7 @@ body {
     border-radius: 8px;
     background-color: #fff;
     color: $blue;
-    font-size: 0.8125rem;
+    font-size: 18px;
     box-shadow: none;
   }
   .form-control:focus, .form-select:focus {
@@ -673,7 +695,7 @@ body {
   border-radius: 0;
   background: url("../images/caret-icon.svg") right 1.1rem center/10px no-repeat, url("../images/select-shape.svg") center/100% 100% no-repeat;
   color: $blue;
-  font-size: 0.875rem;
+  font-size: 18px;
   box-shadow: none;
   &:focus {
     box-shadow: none;
@@ -719,9 +741,9 @@ body {
     box-shadow: 0 12px 30px rgba($blue, 0.12);
     overflow: hidden;
     .select2-results__option {
-      padding: 0.6rem 1.2rem;
+      padding: 0.6rem 18px;
       color: $blue;
-      font-size: 0.875rem;
+      font-size: 18px;
     }
     .select2-results__option--highlighted.select2-results__option--selectable, .select2-results__option--selected {
       background: $cream;
@@ -829,7 +851,7 @@ body {
   border-radius: 20px;
   box-shadow: 0 10px 40px rgba($blue, 0.18);
   .offcanvas-header {
-    padding: 1.2rem 2.5rem 0;
+    padding: 18px 2.5rem 0;
   }
   .offcanvas-body {
     padding: 0.5rem 3rem 2rem;
@@ -853,6 +875,8 @@ body {
   background: center/100% 100% no-repeat;
   filter: drop-shadow(0 4px 6px rgba($blue, 0.2));
   transition: transform 0.2s;
+  outline: none;
+  border: none;
   &:hover {
     transform: translateY(-2px);
   }
@@ -880,10 +904,12 @@ body {
   img {
     margin-left: -3px;
     margin-top: 2px;
+    width: 26px;
+    height: 26px;
   }
   svg {
-    width: 1.3rem;
-    height: 1.3rem;
+    width: 26px;
+    height: 26px;
     color: #fff;
   }
 }
@@ -895,7 +921,7 @@ header {
     display: block;
     margin-bottom: 0.5rem;
     color: $blue;
-    font-size: 0.75rem;
+    font-size: 13px;
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -912,7 +938,7 @@ header {
       border-radius: 8px;
       background: rgba($yellow, 0.2);
       color: $blue;
-      font-size: 0.875rem;
+      font-size: 15px;
       font-weight: 500;
       text-align: left;
     }
@@ -960,6 +986,9 @@ header {
         background: $pink;
       }
     }
+    &:last-child {
+      padding-right: 0;
+    }
   }
   .header-top {
     display: grid;
@@ -980,8 +1009,7 @@ header {
   .header-logo {
     img {
       display: block;
-      height: 100px;
-      width: auto;
+      width: 153px;
     }
   }
   .header-actions {
@@ -1001,6 +1029,9 @@ header {
     .nav-link {
       position: relative;
       isolation: isolate;
+      font-size: 20px;
+      padding: 15px 20px;
+      font-weight: 400;
       &::before {
         content: "";
         position: absolute;
@@ -1060,14 +1091,24 @@ header {
     }
   }
 }
+
+.hero__slide.slick-current .hero__doodle, .slick-slide.slick-current .hero__slide .hero__doodle {
+  animation: doodle-in 1s ease forwards, doodle-float 6s ease-in-out 1s infinite;
+}
+.hero__slide.slick-current .hero__doodle--pencil, .slick-slide.slick-current .hero__slide .hero__doodle--pencil {
+  animation-delay: 0.4s, 1.4s;
+  animation-duration: 1s, 7s;
+}
 main {
   overflow: hidden;
+  padding-top: 180px;
   &.event-detail-page {
     overflow: visible;
   }
   .hero {
     position: relative;
-    .hero__video {
+
+    &__video {
       position: absolute;
       inset: 0;
       z-index: -2;
@@ -1075,21 +1116,22 @@ main {
       height: 100%;
       object-fit: cover;
     }
+
     &__slider {
       &:not(.slick-initialized) {
-        .hero__slide {
-          &:not(:first-child) {
-            display: none;
-          }
+        .hero__slide:not(:first-child) {
+          display: none;
         }
       }
     }
+
     &__slide {
       position: relative;
       isolation: isolate;
       padding: 8rem 0 4.5rem;
       background: right 15%/cover no-repeat;
       min-height: 800px;
+
       &::before {
         content: "";
         position: absolute;
@@ -1098,12 +1140,18 @@ main {
         background: linear-gradient(90deg, $off-white 30%, rgba(254, 253, 251, 0) 65%);
       }
     }
+
     .bottom-btn-area {
       position: absolute;
       bottom: 60px;
       left: 50%;
       transform: translate(-50%, 0);
     }
+
+    .btn-primary {
+      width: 260px;
+    }
+
     &__eyebrow {
       display: block;
       margin-bottom: 1rem;
@@ -1113,16 +1161,18 @@ main {
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
+
     &__title {
       margin-bottom: 1.5rem;
       color: $blue-dark;
       font-size: clamp(2.25rem, 3.55vw, 4.25rem);
-      font-weight: 600;
       line-height: 1.15;
+
       span {
         color: $pink;
       }
     }
+
     &__text {
       color: $blue-dark;
       font-size: clamp(1rem, 1.15vw, 1.375rem);
@@ -1130,108 +1180,107 @@ main {
       max-width: 480px;
       margin-bottom: 1.8rem;
     }
+
     &__slide__3 {
       .hero__text {
         max-width: 700px;
       }
     }
+
+    // Doodles
     &__doodle {
       position: absolute;
       z-index: -1;
-      width: 6%;
+      width: 115px;
       opacity: 0;
       pointer-events: none;
-    }
-    &__doodle--papers {
-      top: 6%;
-      left: 28%;
-    }
-    &__doodle--pencil {
-      top: 67%;
-      left: 5.5%;
-      width: 100px;
-    }
-    &__doodle--mic {
-      width: 90px;
-      top: 10%;
-      left: 27%;
-    }
-    &__doodle--camera {
-      top: 69%;
-      left: 5.5%;
-    }
-    &__doodle--heart {
-      width: 70px;
-      top: 8%;
-      left: 24%;
-    }
-  }
-}
-.hero__slide.slick-current .hero__doodle, .slick-slide.slick-current .hero__slide .hero__doodle {
-  animation: doodle-in 1s ease forwards, doodle-float 6s ease-in-out 1s infinite;
-}
-.hero__slide.slick-current .hero__doodle--pencil, .slick-slide.slick-current .hero__slide .hero__doodle--pencil {
-  animation-delay: 0.4s, 1.4s;
-  animation-duration: 1s, 7s;
-}
-main {
-  .hero__controls {
-    position: absolute;
-    bottom: 1.25rem;
-    left: 50%;
-    z-index: 2;
-    transform: translateX(-50%);
-  }
-  .hero__timer {
-    padding: 0;
-    border: 0;
-    background: transparent;
-    line-height: 0;
-    circle, path {
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-  }
-  .hero__timer-track {
-    stroke: rgba($blue-dark, 0.2);
-  }
-  .hero__timer-progress {
-    stroke: $blue;
-    stroke-dasharray: 56.55;
-    stroke-dashoffset: 56.55;
-    transform: rotate(-90deg);
-    transform-origin: center;
-  }
-  .hero__timer-pause {
-    stroke: $blue-dark;
-  }
-  .hero__timer-play {
-    display: none;
-    fill: $blue-dark;
-    stroke: $blue-dark;
-  }
-  .hero__timer {
-    &.is-running {
-      .hero__timer-progress {
-        animation: timer-fill 6s linear forwards;
+
+      &--papers {
+        top: 6%;
+        left: 28%;
+      }
+      &--pencil {
+        top: 67%;
+        left: 5.5%;
+        width: 100px;
+      }
+      &--mic {
+        width: 90px;
+        top: 10%;
+        left: 27%;
+      }
+      &--camera {
+        top: 69%;
+        left: 5.5%;
+      }
+      &--heart {
+        width: 70px;
+        top: 8%;
+        left: 24%;
       }
     }
-    &.is-paused {
-      .hero__timer-progress {
-        animation-play-state: paused;
+
+    // Controls & timer
+    &__controls {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 50%;
+      z-index: 2;
+      transform: translateX(-50%);
+    }
+
+    &__timer {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      line-height: 0;
+
+      circle,
+      path {
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
-      .hero__timer-pause {
+
+      &-track {
+        stroke: rgba($blue-dark, 0.2);
+      }
+
+      &-progress {
+        stroke: $blue;
+        stroke-dasharray: 56.55;
+        stroke-dashoffset: 56.55;
+        transform: rotate(-90deg);
+        transform-origin: center;
+      }
+
+      &-pause {
+        stroke: $blue-dark;
+      }
+
+      &-play {
         display: none;
+        fill: $blue-dark;
+        stroke: $blue-dark;
       }
-      .hero__timer-play {
-        display: block;
+
+      &.is-running {
+        .hero__timer-progress {
+          animation: timer-fill 6s linear forwards;
+        }
       }
-    }
-  }
-  .hero {
-    .btn-primary {
-      width: 260px;
+
+      &.is-paused {
+        .hero__timer-progress {
+          animation-play-state: paused;
+        }
+        .hero__timer-pause {
+          display: none;
+        }
+        .hero__timer-play {
+          display: block;
+        }
+      }
     }
   }
   .advertising {
@@ -1241,7 +1290,7 @@ main {
     &__doodle--star {
       top: -15%;
       left: 22%;
-      width: 8%;
+      width: 136px;
     }
     &__banner {
       position: relative;
@@ -1273,7 +1322,7 @@ main {
     &__title {
       margin: 0;
       color: $blue-dark;
-      font-size: 4rem;
+      font-size: 66px;
       font-weight: 800;
       line-height: 1.1;
       -webkit-text-stroke: 7px #fff;
@@ -1281,7 +1330,7 @@ main {
     }
     &__text {
       margin: 0;
-      font-size: 2.125rem;
+      font-size: 37px;
       font-weight: 700;
     }
   }
@@ -1290,40 +1339,45 @@ main {
     isolation: isolate;
     padding: 3rem 0;
     &__doodle--bird {
-      top: 0;
-      left: 43%;
-      width: 5%;
+      top: 5%;
+      left: 42%;
+      width: 120px;
     }
     &__doodle--camera {
-      top: 52%;
-      left: 20%;
-      width: 4%;
+      top: 43%;
+      left: 21%;
+      width: 117px;
       --doodle-delay: .3s;
       --doodle-float: 7s;
     }
     &__doodle--rocket {
-      top: 50%;
+      top: 45%;
       left: 67.5%;
-      width: 4%;
+      width: 82px;
       --doodle-delay: .6s;
       --doodle-float: 5.5s;
     }
     &__doodle--bulb {
       top: 0;
       left: 92%;
-      width: 4%;
+      width: 93px;
       --doodle-delay: .9s;
       --doodle-float: 6.5s;
     }
     &__doodle--jellyfish {
       top: 6%;
       left: 7.5%;
-      width: 8%;
+      width: 154px;
     }
     &__doodle--card {
       top: 6%;
       right: 7.5%;
-      width: 8%;
+      width: 154px;
+    }
+    &__doodle--sun {
+      top: 5%;
+      left: 5%;
+      width: 120px;
     }
     &__item {
       display: block;
@@ -1331,23 +1385,39 @@ main {
       color: $blue;
       text-align: center;
       text-decoration: none;
+      transition: 0.4s;
       .pebble-img {
         width: 78%;
         margin: 0 auto 1.5rem;
+        transition: 0.4s;
       }
-      &:nth-child(even) {
-        padding-top: 1.75rem;
+      &:hover {
+        .pebble-img {
+          transform: rotate(-15deg) scale(1.1);
+          margin-bottom: 40px;
+        }
+      }
+    }
+    .tribe__slider {
+      .slick-slide:nth-child(even) {
+        padding-top: 50px;
+        .tribe__item {
+          &:hover {
+            .pebble-img {
+              transform: rotate(-15deg) scale(1.1);
+            }
+          }
+        }
       }
     }
     &__title {
       margin-bottom: 0.5rem;
       color: $pink;
       font-size: 2rem;
-      font-weight: 600;
     }
     &__text {
       font-size: 1.3rem;
-      max-width: 18rem;
+      max-width: 20rem;
       margin: 0 auto;
       line-height: 1.6;
     }
@@ -1355,16 +1425,30 @@ main {
       margin-top: 3rem;
     }
     &.s2 {
+      .tribe__slider {
+        .slick-slide:nth-child(even) {
+          padding-top: 0;
+        }
+      }
       .tribe__item {
+        .pebble-img {
+          width: 282px;
+          margin: 0 auto 1.5rem;
+          transition: 0.4s;
+        }
         &:nth-child(even) {
           padding-top: 0;
         }
         .tribe__title {
           color: $blue-dark;
         }
+        .tribe__text {
+          font-size: 18px;
+          margin-bottom: 10px;
+        }
         .date {
           color: $pink;
-          font-size: 1.2rem;
+          font-size: 20px;
         }
         .tag {
           position: static;
@@ -1379,12 +1463,12 @@ main {
     &__doodle--clock {
       top: 3%;
       left: 15%;
-      width: 6%;
+      width: 135px;
     }
     &__doodle--bulb {
       top: 4%;
       right: 2%;
-      width: 5%;
+      width: 96px;
     }
     &__filters {
       display: flex;
@@ -1392,25 +1476,7 @@ main {
       gap: 1.25rem;
       margin-bottom: 2.5rem;
     }
-    &__list {
-      max-height: 37rem;
-      padding: 0.25rem 0.75rem 0.25rem 0.25rem;
-      overflow-y: auto;
-      &::-webkit-scrollbar {
-        width: 12px;
-      }
-      &::-webkit-scrollbar-track {
-        margin: 0.5rem 0;          // gap above/below, like the rounded cap in the screenshot
-        border-radius: 8px;
-        background: $blue;
-      }
-      &::-webkit-scrollbar-thumb {
-        border: 2px solid $blue;   // blue ring around the green thumb
-        border-radius: 8px;
-        background: $green;
-        background-clip: padding-box;
-      }
-    }
+
     .event-date {
       display: flex;
       align-items: center;
@@ -1429,21 +1495,24 @@ main {
       }
     }
     .event-feature {
-      padding: 0.8rem;
+      padding: 18px;
       border-radius: 18px;
       background: #fff;
       box-shadow: 0 10px 30px rgba($blue, 0.1);
       &__card {
         overflow: hidden;
-        border: 3px solid $green;
+        border: 6px solid $green;
         border-radius: 16px;
+        .tag {
+          font-size: 13px;
+        }
       }
       &__photo {
         position: relative;
         img {
           display: block;
           width: 100%;
-          height: 20rem;
+          height: 334px;
           object-fit: cover;
         }
         .tag {
@@ -1456,12 +1525,9 @@ main {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0.4rem 1.25rem;
+        padding: .8rem 1.25rem;
         .event-date {
           font-size: 4rem;
-        }
-        .btn-primary {
-          min-width: 200px;
         }
       }
       &__title {
@@ -1474,7 +1540,7 @@ main {
         margin: 0 0.5rem;
         color: $blue;
         line-height: 1.5;
-        font-size: 1.2rem;
+        font-size: 18px;
       }
       .divider-gradient {
         margin: 0.75rem 0.5rem;
@@ -1482,10 +1548,10 @@ main {
       &__meta {
         display: flex;
         gap: 1rem;
-        margin: 0 0.5rem 0.5rem;
+        margin: 1rem 0.5rem 0.5rem;
         padding: 0;
         color: $pink;
-        font-size: 0.625rem;
+        font-size: 14px;
         letter-spacing: 0.06em;
         list-style: none;
         text-transform: uppercase;
@@ -1493,6 +1559,10 @@ main {
           display: flex;
           align-items: center;
           gap: 0.5rem;
+          img {
+            width: 24px;
+            height: 24px;
+          }
           + li {
             &::before {
               content: "|";
@@ -1502,12 +1572,32 @@ main {
         }
       }
     }
+    &__list {
+      width: 100%;
+      max-height: 40rem;
+      padding: 0 0.75rem 0 0;
+      overflow-y: auto;
+      &::-webkit-scrollbar {
+        width: 12px;
+      }
+      &::-webkit-scrollbar-track {
+        margin: 0.5rem 0;          // gap above/below, like the rounded cap in the screenshot
+        border-radius: 8px;
+        background: $blue;
+      }
+      &::-webkit-scrollbar-thumb {
+        border: 2px solid $blue;   // blue ring around the green thumb
+        border-radius: 8px;
+        background: $green;
+        background-clip: padding-box;
+      }
+    }
     .event-item {
       display: flex;
       align-items: center;
       gap: 1.25rem;
       margin-bottom: 0.9rem;
-      padding: 0.75rem;
+      padding: 18px;
       border-radius: 14px;
       background: #fff;
       box-shadow: 0 6px 18px rgba($blue, 0.1);
@@ -1516,8 +1606,8 @@ main {
       &__thumb {
         position: relative;
         flex: none;
-        width: 14rem;
-        height: 7rem;
+        width: 220px;
+        height: 118px;
         img {
           display: block;
           width: 100%;
@@ -1540,22 +1630,23 @@ main {
         margin: 0;
         overflow: hidden;
         color: $blue-dark;
-        font-size: 1.3rem;
+        font-size: 24px;
         font-weight: 700;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
       .divider-gradient {
-        margin: 1.2rem 0 0.4rem;
+        margin: 1rem 0 0.4rem;
       }
       &__foot {
         display: flex;
         align-items: center;
         justify-content: space-between;
         .event-date {
-          font-size: 2.5rem;
+          font-size: 47px;
         }
         .link-arrow {
+          font-size: 18px;
           margin-right: 1rem;
         }
       }
@@ -1577,25 +1668,25 @@ main {
     &__doodle--paper {
       top: 3%;
       left: 76%;
-      width: 7%;
+      width: 147px;
     }
     &__doodle--camera {
-      top: 46%;
+      top: 44%;
       left: 38%;
-      width: 5.5%;
+      width: 117px;
       --doodle-delay: .4s;
       --doodle-float: 7s;
     }
     &__doodle--globe {
       top: 88%;
-      left: 68%;
-      width: 6%;
+      left: 67%;
+      width: 137px;
       --doodle-delay: .8s;
       --doodle-float: 6.5s;
     }
     .article-meta {
       color: $blue;
-      font-size: 0.75rem;
+      font-size: 13px;
       font-weight: 600;
       span {
         &:first-child {
@@ -1604,9 +1695,9 @@ main {
       }
     }
     &__label {
-      margin: 2rem 0 1rem;
+      margin: 2rem 0;
       color: $blue;
-      font-size: 1.2rem;
+      font-size: 18px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
@@ -1622,15 +1713,15 @@ main {
       }
       .article-meta {
         margin-bottom: 1rem;
-        font-size: 0.8rem;
+        font-size: 13px;
         font-weight: 400;
       }
       .article-title {
         margin-bottom: 1rem;
-        font-size: 1.6rem;
+        font-size: 26px;
       }
       .article-text {
-        font-size: 1.2rem;
+        font-size: 18px;
       }
       .link-arrow {
         font-size: 1rem;
@@ -1661,7 +1752,7 @@ main {
     &__doodle--card {
       top: 15%;
       left: 78%;
-      width: 6.5%;
+      width: 116px;
     }
     &__slider {
       margin: 0 -1rem 1.5rem;
@@ -1693,7 +1784,7 @@ main {
         flex: none;
         width: 40%;
         .tag {
-          font-size: 0.8rem;
+          font-size: 13px;
           position: absolute;
           top: 2.6rem;
           left: 2rem;
@@ -1717,13 +1808,13 @@ main {
       &__deal {
         margin-bottom: 1.25rem;
         color: $blue;
-        font-size: 1.2rem;
+        font-size: 18px;
         font-weight: 700;
         letter-spacing: 0.04em;
         text-transform: uppercase;
       }
       .btn {
-        background: url(../images/btn-shape-pink-lg.svg) center / 100% 100% no-repeat;
+        --btn-shape: url(../images/btn-shape-pink-lg.svg);
       }
     }
   }
@@ -1735,7 +1826,7 @@ main {
     &__doodle--jellyfish {
       top: 6%;
       left: 7.5%;
-      width: 8%;
+      width: 160px;
     }
     &__filters {
       display: flex;
@@ -1836,8 +1927,8 @@ main {
       }
       svg {
         flex: none;
-        width: 1.2rem;
-        height: 1.2rem;
+        width: 18px;
+        height: 18px;
       }
       &__photo {
         position: relative;
@@ -1861,7 +1952,7 @@ main {
         border-radius: 50rem;
         background: #fff;
         color: $blue-dark;
-        font-size: 0.7rem;
+        font-size: 13px;
         font-weight: 700;
         text-transform: uppercase;
       }
@@ -1912,14 +2003,14 @@ main {
         padding: 0.2rem 0.55rem;
         border-radius: 6px;
         background: #fff;
-        font-size: 0.75rem;
+        font-size: 13px;
       }
     }
     .tribe-card__members {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      margin: 1.5rem 0.25rem 1.2rem;
+      margin: 1.5rem 0.25rem 18px;
       font-size: 1rem;
       svg {
         width: 1.1rem;
@@ -1935,12 +2026,12 @@ main {
       margin: 0 0.25rem 0.25rem;
       .social-pebble {
         margin-right: 4px;
-        width: 2.4rem;
-        height: 2.4rem;
-        img {
-          width: 18px;
-          height: 18px;
-        }
+        //width: 2.4rem;
+        //height: 2.4rem;
+        //img {
+        //  width: 18px;
+        //  height: 18px;
+        //}
       }
     }
   }
@@ -1951,19 +2042,19 @@ main {
     &__doodle--bird {
       top: 9%;
       left: 20%;
-      width: 6.5%;
+      width: 141px;
     }
     &__doodle--book {
       top: 2%;
       left: 90%;
-      width: 5%;
+      width: 103px;
       --doodle-delay: .4s;
       --doodle-float: 7s;
     }
     &__doodle--pencil {
       top: 79%;
       left: 75%;
-      width: 6%;
+      width: 112px;
       --doodle-delay: .8s;
       --doodle-float: 6.5s;
     }
@@ -1986,7 +2077,7 @@ main {
         left: 50%;
         transform: translateX(-50%);
         background: $cream;
-        font-size: .8rem;
+        font-size: 13px;
       }
       &__logo {
         display: block;
@@ -1997,7 +2088,7 @@ main {
       &__name {
         margin-bottom: 0.3rem;
         color: $blue-dark;
-        font-size: 1.5rem;
+        font-size: 26px;
         font-weight: 700;
       }
       &__category {
@@ -2019,7 +2110,7 @@ main {
       }
       &__location {
         margin-bottom: 1.5rem;
-        font-size: 0.9rem;
+        font-size: 14px;
         line-height: 1.4;
       }
       .location--green{
@@ -2050,7 +2141,7 @@ main {
     &__doodle--thumb {
       top: 6%;
       left: 3.5%;
-      width: 6%;
+      width: 140px;
     }
     &__filters {
       display: flex;
@@ -2070,14 +2161,14 @@ main {
     isolation: isolate;
     padding: 3rem 0;
     &__doodle--camera {
-      top: 4%;
+      top: 2%;
       left: 16%;
-      width: 6%;
+      width: 132px;
     }
     &__doodle--mic {
       top: 2%;
       left: 74%;
-      width: 5%;
+      width: 96px;
       --doodle-delay: .5s;
       --doodle-float: 7s;
     }
@@ -2116,7 +2207,7 @@ main {
         top: 0.9rem;
         left: 0.9rem;
         color: $blue-dark;
-        font-size: .8rem;
+        font-size: 13px;
         background: $cream;
       }
       &__body {
@@ -2135,7 +2226,7 @@ main {
       }
       &__meta {
         margin-bottom: 0.6rem;
-        font-size: 0.6875rem;
+        font-size: 14px;
         font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
@@ -2151,8 +2242,8 @@ main {
       }
       &__title {
         margin: 0;
-        font-size: 1.6rem;
-        font-weight: 700;
+        font-size: 24px;
+        font-weight: 600;
         display: -webkit-box;
         -webkit-line-clamp: 3;
         -webkit-box-orient: vertical;
@@ -2168,7 +2259,7 @@ main {
         border-left: 1px solid rgba(255, 255, 255, 0.3);
       }
       &__by {
-        font-size: 0.8rem;
+        font-size: 14px;
         line-height: 1.3;
         margin-top: 1rem;
       }
@@ -2190,14 +2281,14 @@ main {
     position: relative;
     isolation: isolate;
     &__doodle--sun {
-      top: 20%;
+      top: 5%;
       left: 4%;
-      width: 5%;
+      width: 125px;
     }
     &__doodle--star {
       top: 14%;
       left: 87%;
-      width: 6%;
+      width: 136px;
       --doodle-delay: .4s;
       --doodle-float: 7s;
     }
@@ -2209,7 +2300,7 @@ main {
     }
     &__countdown-label {
       color: $blue;
-      font-size: 0.9375rem;
+      font-size: 16px;
       font-weight: 700;
     }
     &__timer {
@@ -2224,7 +2315,7 @@ main {
       small {
         margin-top: 0.6rem;
         color: $blue;
-        font-size: 0.6875rem;
+        font-size: 11px;
         font-weight: 700;
         letter-spacing: 0.04em;
         text-transform: uppercase;
@@ -2239,7 +2330,7 @@ main {
       background: url("../images/pebble-timer.svg") center/100% 100% no-repeat;
       strong {
         color: $pink;
-        font-size: 1.75rem;
+        font-size: 30px;
         font-weight: 700;
         line-height: 1;
       }
@@ -2290,20 +2381,22 @@ main {
         box-shadow: 0 14px 30px rgba($blue-dark, 0.18);
       }
       &__featured {
+        padding-left: 30px;
+        padding-right: 30px;
         margin-bottom: 0.9rem;
         background: $yellow;
       }
       &__title {
         margin-bottom: 0.5rem;
         color: $blue-dark;
-        font-size: 2rem;
+        font-size: 40px;
         font-weight: 700;
       }
       &__text {
-        max-width: 15rem;
+        padding-right: 40px;
         margin-bottom: 1.4rem;
         color: $blue;
-        font-size: 1.2rem;
+        font-size: 18px;
         line-height: 1.5;
       }
     }
@@ -2315,12 +2408,12 @@ main {
     &__doodle--calculator {
       top: 8%;
       left: 35%;
-      width: 6%;
+      width: 137px;
     }
     &__doodle--bulb {
       top: 3%;
       left: 91.5%;
-      width: 6%;
+      width: 130px;
       --doodle-delay: .4s;
       --doodle-float: 7s;
     }
@@ -2330,7 +2423,7 @@ main {
     }
     &__text {
       color: $blue;
-      font-size: 2rem;
+      font-size: 28px;
       strong {
         font-weight: 700;
       }
@@ -2339,10 +2432,18 @@ main {
       display: block;
       text-align: center;
       text-decoration: none;
+      transition: 0.4s;
       .pebble-img {
         position: relative;
         width: 70%;
         margin: 0 auto 1.1rem;
+        transition: 0.4s;
+      }
+      &:hover {
+        .pebble-img {
+          transform: rotate(-15deg);
+          margin-bottom: 40px;
+        }
       }
     }
     &__play {
@@ -2367,7 +2468,7 @@ main {
     &__title {
       display: block;
       color: $pink;
-      font-size: 1.8rem;
+      font-size: 30px;
       line-height: 1.9rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -2377,7 +2478,7 @@ main {
     &__subtitle {
       display: block;
       color: $blue;
-      font-size: 1.2rem;
+      font-size: 20px;
     }
     &__subtitle--bold {
       font-weight: 700;
@@ -2399,7 +2500,7 @@ main {
     &__doodle--mobile {
       top: 0;
       left: 66%;
-      width: 6%;
+      width: 136px;
     }
     .tool-item {
       padding: 0 0.5rem;
@@ -2418,7 +2519,7 @@ main {
       }
       &__label {
         color: $pink;
-        font-size: 1.2rem;
+        font-size: 18px;
         font-weight: 700;
         letter-spacing: 0.04em;
         text-transform: uppercase;
@@ -2435,7 +2536,7 @@ main {
     &__doodle--moon {
       top: 0;
       left: 69.5%;
-      width: 5.5%;
+      width: 106px;
     }
     .section-title {
       margin-bottom: 0;
@@ -2475,12 +2576,12 @@ main {
     &__doodle--envelope {
       top: 3%;
       left: 32%;
-      width: 8%;
+      width: 160px;
     }
     &__doodle--calendar {
       top: 0;
       left: 88%;
-      width: 7.5%;
+      width: 115px;
       --doodle-delay: .4s;
       --doodle-float: 7s;
     }
@@ -2497,7 +2598,7 @@ main {
       }
       &__sub {
         margin-bottom: 1.1rem;
-        font-size: 1.2rem;
+        font-size: 16px;
       }
       &__footer {
         display: flex;
@@ -2518,14 +2619,14 @@ main {
     }
     .form-label {
       margin-bottom: 0.2rem;
-      font-size: 0.9rem;
+      font-size: 14px;
     }
     .form-control {
       padding: 0.5rem 0.6rem;
       border-color: rgba($blue, 0.55);
       border-radius: 8px;
       color: $blue;
-      font-size: 1.2rem;
+      font-size: 18px;
       box-shadow: none;
       min-height: 46.8px;
       &::placeholder {
@@ -2540,7 +2641,7 @@ main {
       transform: translateY(-50%);
     }
     .phone-code {
-      font-size: 1.2rem;
+      font-size: 18px;
       flex: none;
       width: 2.6rem;
       padding-inline: 0.4rem;
@@ -2560,8 +2661,8 @@ main {
     isolation: isolate;
     margin-bottom: 2rem;
     .left {
-      width: 19rem;
-      padding: 2rem 0 4.5rem 5rem;
+      width: 22rem;
+      padding: 2rem 4rem 4.5rem 5rem;
       position: absolute;
       top: 0;
       left: 0;
@@ -2602,11 +2703,12 @@ main {
       }
       .date {
         font-size: 4rem;
+        line-height: 4rem;
       }
       p {
         width: 75%;
         margin: 0 auto;
-        font-size: 1.2rem
+        font-size: 18px
       }
     }
     &__wrapper {
@@ -2646,7 +2748,7 @@ main {
       display: flex;
       align-items: center;
       gap: 1.25rem;
-      padding: 1rem 1.5rem;
+      padding: 2rem 1.5rem;
       background: rgba(255, 255, 255, 0.6);
       backdrop-filter: blur(3px);
       text-align: left;
@@ -2660,9 +2762,9 @@ main {
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 0.5rem;
-      width: 120px;
-      height: 70px;
+      padding: 0.5rem 0.5rem 0.3rem;
+      width: 160px;
+      height: 88px;
       background: url("../images/date-bg.svg") center no-repeat;
       background-size: 100%;
       color: #fff;
@@ -2672,7 +2774,7 @@ main {
         font-size: 1.5rem;
       }
       small {
-        font-size: 0.6875rem;
+        font-size: 16px;
       }
     }
     &__info {
@@ -2680,17 +2782,17 @@ main {
       h2 {
         margin: 0;
         font-size: 2rem;
-        font-weight: 700;
+        font-weight: 800;
       }
       p {
         display: flex;
         align-items: center;
         gap: 0.4rem;
         margin: 0;
-        font-size: 1.2rem;
+        font-size: 20px;
         svg {
+          height: 30px;
           width: 20px;
-          height: 20px;
         }
       }
     }
@@ -2705,12 +2807,12 @@ main {
     &__doodle--globe {
       top: 3%;
       left: 5%;
-      width: 6%;
+      width: 115px;
     }
     &__doodle--star {
       top: 0;
       right: 15%;
-      width: 8%;
+      width: 154px;
     }
   }
   .event-calendar {
@@ -2726,7 +2828,7 @@ main {
       }
       &__panel {
         background-color: rgba(255, 255, 255, 0.5);
-        padding: 30px;
+        padding: 30px 30px 0;
       }
       &__fc {
         .fc-toolbar {
@@ -2744,8 +2846,8 @@ main {
         }
         .fc-prev-button, .fc-next-button {
           position: relative;
-          width: 1.75rem;
-          height: 1.75rem;
+          width: 42px;
+          height: 42px;
           padding: 0;
           border: 0;
           border-radius: 50% !important;
@@ -2759,7 +2861,7 @@ main {
           content: "";
           position: absolute;
           inset: 0;
-          background: url("../images/caret-icon.svg") center/9px no-repeat;
+          background: url("../images/caret-icon.svg") center/13px no-repeat;
         }
         .fc-prev-button:hover, .fc-prev-button:focus, .fc-next-button:hover, .fc-next-button:focus {
           background: #E4EAF6;
@@ -2810,7 +2912,7 @@ main {
         .fc-daygrid-day-number {
           padding: 0;
           color: $blue-dark;
-          font-size: 1.2rem;
+          font-size: 18px;
           text-decoration: none;
         }
         .fc-daygrid-day-top {
@@ -2847,7 +2949,7 @@ main {
           display: flex;
           align-items: center;
           gap: 0.4rem;
-          font-size: 1.2rem;
+          font-size: 18px;
         }
         .calendar__dot {
           width: 0.8rem;
@@ -2864,8 +2966,8 @@ main {
         }
       }
       &__list {
-        max-height: 35rem;
-        padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+        max-height: 37rem;
+        padding: 0 0.75rem 0 0.25rem;
         overflow-y: auto;
         &::-webkit-scrollbar {
           width: 8px;
@@ -2922,7 +3024,7 @@ main {
       }
       &__time {
         color: $pink;
-        font-size: 0.6875rem;
+        font-size: 14px;
         font-weight: 700;
       }
       &__body {
@@ -2937,8 +3039,11 @@ main {
           align-items: center;
           gap: 0.4rem;
           margin: 0;
-          color: $pink;
+          color: $blue-dark;
           font-size: 1rem;
+          svg {
+            color: $pink;
+          }
         }
         svg {
           width: 1rem;
@@ -2979,7 +3084,7 @@ main {
       }
     }
     &__text {
-      font-size: 1.2rem;
+      font-size: 18px;
       color: $blue-dark;
       max-width: 46rem;
       margin-bottom: 1.5rem;
@@ -3014,7 +3119,7 @@ main {
     &__doodle--moon {
       top: -8%;
       right: 1%;
-      width: 5%;
+      width: 96px;
     }
     .cta-banner {
       position: relative;
@@ -3023,15 +3128,15 @@ main {
       justify-content: space-between;
       gap: 2rem;
       margin-bottom: 2.5rem;
-      padding: 6rem 6rem;
+      padding: 6rem 6rem 6rem 4rem;
       h2 {
         margin-bottom: 0.5rem;
-        font-size: 2.8rem;
+        font-size: 40px;
         font-weight: 700;
       }
       p {
         margin: 0;
-        font-size: 1.3rem;
+        font-size: 22px;
       }
       &--green {
         background: url("../images/cta-bg-green.svg") center/contain no-repeat;
@@ -3050,11 +3155,12 @@ main {
         padding-right: 18rem;
         h2 {
           color: $pink;
-          font-size: 3.1rem;
+          font-size: 50px;
         }
         p {
           color: $blue;
-          font-size: 1.9rem;
+          font-size: 30px;
+          font-weight: 600;
         }
       }
       &__form {
@@ -3062,13 +3168,20 @@ main {
         align-items: center;
         gap: 1rem;
         .form-control {
-          width: 15rem;
-          border-color: $green-dark;
-          border-radius: 8px;
-          background: transparent;
+          width: 22.5rem;
+          height: 48px;
+          padding: 0 1.4rem;
+          border: 0;
+          border-radius: 0;
+          background: url("../images/input-bg.svg") center / 100% 100% no-repeat;
           color: $blue;
-          font-size: 1.2rem;
+          font-size: 18px;
           box-shadow: none;
+          filter: drop-shadow(0 8px 14px rgba($blue, 0.12));
+          &::placeholder {
+            color: $blue;
+            opacity: 0.85;
+          }
         }
       }
       &__img {
@@ -3085,12 +3198,15 @@ main {
   .event-detail {
     padding: 1.5rem 0 3rem;
     color: $blue;
+    .section-title {
+      font-size: 42px;
+    }
     &__block {
       margin-bottom: 3rem;
     }
     &__text {
       margin-bottom: 1.1rem;
-      font-size: 1rem;
+      font-size: 18px;
     }
     &__venue {
       display: flex;
@@ -3100,19 +3216,16 @@ main {
       h3 {
         margin-bottom: 0.2rem;
         color: $blue-dark;
-        font-size: 1.125rem;
+        font-size: 26px;
         font-weight: 700;
       }
       p {
+        font-size: 18px;
         margin: 0;
-      }
-      .btn-primary {
-        height: 38px;
-        font-size: 0.6875rem;
       }
     }
     &__map {
-      aspect-ratio: 16/8;
+      height: 390px;
       overflow: hidden;
       border: 1px dashed rgba($blue, 0.35);
       border-radius: 14px;
@@ -3126,7 +3239,7 @@ main {
     &__host {
       margin-bottom: 1.25rem;
       color: $pink;
-      font-size: 0.9375rem;
+      font-size: 26px;
       font-weight: 700;
       text-transform: uppercase;
     }
@@ -3146,7 +3259,7 @@ main {
     &__share {
       margin-bottom: 1rem;
       color: $blue-dark;
-      font-size: 1.3rem;
+      font-size: 20px;
       font-weight: 700;
     }
     .activity {
@@ -3154,13 +3267,15 @@ main {
       &__title {
         margin-bottom: 0.5rem;
         color: $blue-dark;
-        font-size: 1.125rem;
+        font-size: 18px;
         font-weight: 700;
       }
       &__text {
+        font-size: 18px;
         margin-bottom: 0.5rem;
       }
       &__meta {
+        font-size: 18px;
         margin-bottom: 1rem;
         strong {
           margin-right: 0.75rem;
@@ -3171,7 +3286,7 @@ main {
         display: block;
         margin-bottom: 0.6rem;
         color: $blue-dark;
-        font-size: 0.75rem;
+        font-size: 16px;
         font-weight: 700;
       }
     }
@@ -3188,17 +3303,17 @@ main {
         gap: 0.75rem;
       }
       img {
-        width: 1.25rem;
+        width: 28px;
       }
       strong {
         display: block;
         color: $blue-dark;
-        font-size: 1.2rem;
+        font-size: 17px;
       }
       small {
         display: block;
         margin-top: 0.2rem;
-        font-size: 0.9rem;
+        font-size: 16px;
       }
     }
     .contact-item {
@@ -3207,13 +3322,14 @@ main {
       gap: 0.9rem;
       small {
         display: block;
-        font-size: 0.625rem;
+        font-size: 16px;
         letter-spacing: 0.06em;
         text-transform: uppercase;
       }
       strong {
         color: $blue-dark;
-        font-size: 0.9375rem;
+        font-size: 22px;
+        display: block;
       }
     }
     &__contacts {
@@ -3249,12 +3365,13 @@ main {
       &__title {
         margin: 0;
         color: $blue-dark;
-        font-size: 1.125rem;
+        font-size: 26px;
         font-weight: 700;
       }
       &__sub {
         margin: 0.3rem 0 0.5rem;
         color: $blue-dark;
+        font-size: 18px;
       }
       &__head {
         display: flex;
@@ -3276,7 +3393,7 @@ main {
       &__title {
         margin-bottom: 1.25rem;
         color: $blue-dark;
-        font-size: 1rem;
+        font-size: 26px;
         font-weight: 700;
         span {
           color: $pink;
@@ -3285,7 +3402,7 @@ main {
       &__group {
         margin-bottom: 0.75rem;
         color: $blue-dark;
-        font-size: 0.8125rem;
+        font-size: 22px;
         font-weight: 700;
       }
       &__list {
@@ -3300,7 +3417,7 @@ main {
       gap: 0.75rem;
       padding: 0;
       color: $blue;
-      font-size: 0.75rem;
+      font-size: 18px;
       line-height: 1.6;
       .form-check-input {
         flex: none;
@@ -3309,7 +3426,14 @@ main {
       }
     }
   }
+
 }
+@import "e-magazine";
+@import "e-magazine-category";
+@import "e-magazine-detail";
+@import "e-magazine-author";
+@import "about";
+
 footer {
   padding-top: 4.5rem;
   background: $grey-light;
@@ -3320,7 +3444,7 @@ footer {
   }
   .footer-tagline {
     margin: 0.75rem 0 1rem;
-    font-size: 1.2rem;
+    font-size: 18px;
     font-weight: 400;
   }
   .footer-about {
@@ -3350,7 +3474,7 @@ footer {
       border-radius: 0;
       background: transparent;
       color: $blue;
-      font-size: 1.2rem;
+      font-size: 18px;
       font-weight: 300;
       box-shadow: none;
       &::placeholder {
@@ -3374,15 +3498,9 @@ footer {
     }
   }
   .footer-follow {
-    margin-bottom: 1.2rem;
-    font-size: 1.25rem;
-    font-weight: 300;
-  }
-  .social-pebble {
-    img {
-      width: 20px;
-      height: 20px;
-    }
+    margin-bottom: 18px;
+    font-size: 24px;
+    font-weight: 500
   }
   .footer-top {
     display: flex;
@@ -3425,7 +3543,7 @@ footer {
   }
   .drawer-menu {
     .offcanvas-header {
-      padding: 1.2rem 1rem 0;
+      padding: 18px 1rem 0;
     }
     .offcanvas-body {
       padding: 0.5rem 2rem 2rem;
@@ -3445,7 +3563,7 @@ footer {
         bottom: 50px;
       }
       &__eyebrow {
-        font-size: 1.2rem;
+        font-size: 18px;
       }
       &__title {
         font-size: 3rem;
@@ -3508,7 +3626,7 @@ footer {
       &__featured {
         margin-bottom: 1rem;
         .article-title {
-          font-size: 1.2rem;
+          font-size: 18px;
         }
         .link-arrow {
           img {
@@ -3569,23 +3687,23 @@ footer {
     .tools {
       padding: 2rem 0;
       &__doodle--mobile {
-        width: 7%;
+        width: 112px;
       }
     }
     .social-feed {
       padding: 2rem 0;
       &__doodle--moon {
-        width: 6%;
+        width: 96px;
       }
     }
     .connect {
       padding: 2rem 0;
       &__doodle--envelope {
-        width: 8%;
+        width: 128px;
       }
       &__doodle--calendar {
         top: 3%;
-        width: 8%;
+        width: 128px;
       }
     }
     .page-banner {
@@ -3683,7 +3801,7 @@ footer {
           min-height: 90px;
         }
         h2 {
-          font-size: 1.2rem;
+          font-size: 18px;
         }
         &--pink {
           h2 {
@@ -3767,13 +3885,13 @@ footer {
         width: 12rem;
       }
       .vote-card__title {
-        font-size: 1.2rem;
+        font-size: 18px;
       }
     }
     .events {
       padding: 1.5rem 0;
       .event-feature__title {
-        font-size: 1.2rem;
+        font-size: 18px;
       }
       .event-feature__bar {
         .event-date {
@@ -3906,7 +4024,7 @@ footer {
     margin: 0;
     border-radius: 0;
     .offcanvas-header {
-      padding: 1.2rem 1rem 0;
+      padding: 18px 1rem 0;
     }
     .offcanvas-body {
       padding: 0.5rem 2rem 2rem;
@@ -3998,8 +4116,8 @@ footer {
     }
   }
   .section-title {
-    margin-bottom: 1.2rem;
-    font-size: 1.2rem;
+    margin-bottom: 18px;
+    font-size: 18px;
   }
   .select2-container--default {
     .select2-selection--single {
@@ -4077,7 +4195,7 @@ footer {
       &__doodle--star {
         top: -15%;
         left: 2%;
-        width: 20%;
+        width: 154px;
       }
       &__title {
         font-size: 1.5rem;
@@ -4092,7 +4210,7 @@ footer {
       &__doodle--bird {
         top: 7%;
         left: 11.5%;
-        width: 20%;
+        width: 154px;
       }
       &__doodle--camera {
         display: none;
@@ -4101,12 +4219,12 @@ footer {
         top: 73%;
         right: -1.5%;
         left: auto;
-        width: 15%;
+        width: 115px;
       }
       &__doodle--bulb {
         top: 8%;
         left: 90.5%;
-        width: 13%;
+        width: 100px;
       }
       &__item {
         &:nth-child(even) {
@@ -4119,7 +4237,7 @@ footer {
     }
     .events__doodle--clock {
       left: 6%;
-      width: 14%;
+      width: 108px;
     }
     .events__filters {
       gap: 0.5rem;
@@ -4166,7 +4284,7 @@ footer {
         }
         &__foot {
           .event-date {
-            font-size: 1.2rem;
+            font-size: 18px;
             gap: 0.3rem;
             span {
               font-size: 8px;
@@ -4181,7 +4299,7 @@ footer {
     .magazine__doodle--paper {
       top: 0%;
       left: 83%;
-      width: 15%;
+      width: 115px;
     }
     .magazine__doodle--camera {
       display: none;
@@ -4189,7 +4307,7 @@ footer {
     .magazine__doodle--globe {
       top: 91%;
       left: 1%;
-      width: 15%;
+      width: 115px;
     }
     .magazine__featured {
       margin-top: 0.6rem;
@@ -4207,7 +4325,7 @@ footer {
     .offers__doodle--card {
       top: 30%;
       left: 80.5%;
-      width: 20%;
+      width: 154px;
     }
     .offers {
       .offer {
@@ -4239,42 +4357,42 @@ footer {
     .community__doodle--jellyfish {
       top: 13%;
       left: 1.5%;
-      width: 20%;
+      width: 154px;
     }
     .directory__doodle--bird {
       top: 8%;
       left: 3%;
-      width: 18%;
+      width: 138px;
     }
     .directory__doodle--book {
       top: 25%;
       left: 87%;
-      width: 12%;
+      width: 92px;
     }
     .directory__doodle--pencil {
       top: 72%;
       left: 4.5%;
-      width: 15%;
+      width: 115px;
     }
     .recommendations__doodle--thumb {
       top: 3%;
       left: 80%;
-      width: 20%;
+      width: 154px;
     }
     .podcasts__doodle--camera {
       top: 0%;
       left: 4%;
-      width: 15%;
+      width: 115px;
     }
     .vote__doodle--sun {
       top: 6%;
       left: 4%;
-      width: 15%;
+      width: 115px;
     }
     .vote__doodle--star {
       top: 41%;
       left: 80%;
-      width: 20%;
+      width: 154px;
     }
     .vote__countdown-label {
       display: block;
@@ -4291,7 +4409,7 @@ footer {
       width: 3rem;
       height: 3rem;
       strong {
-        font-size: 1.2rem;
+        font-size: 18px;
       }
     }
     .vote__filters {
@@ -4315,12 +4433,12 @@ footer {
     .knowledge__doodle--calculator {
       top: 12%;
       left: 5%;
-      width: 16%;
+      width: 123px;
     }
     .knowledge__doodle--bulb {
       top: 3%;
       left: 80%;
-      width: 20%;
+      width: 154px;
     }
     .knowledge__text {
       max-width: 100%;
@@ -4339,7 +4457,7 @@ footer {
       }
     }
     .tools__doodle--mobile {
-      width: 18%;
+      width: 138px;
     }
     .tools {
       .tool-item__pebble {
@@ -4348,17 +4466,17 @@ footer {
       }
     }
     .social-feed__doodle--moon {
-      width: 14%;
+      width: 108px;
       top: 2%;
       left: 82%;
     }
     .connect__doodle--envelope {
-      width: 18%;
+      width: 138px;
       left: 0;
     }
     .connect__doodle--calendar {
       top: 3%;
-      width: 15%;
+      width: 115px;
     }
     .page-banner {
       .left {
