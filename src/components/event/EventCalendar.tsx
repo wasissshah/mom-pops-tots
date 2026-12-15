@@ -57,7 +57,7 @@ function buildGroups(events: EventItem[], typeIds: number[]): Group[] {
   });
   return [...days]
     .sort((a, b) => a[0].localeCompare(b[0]))
-    .map(([key, items]) => ({ key, items: items.sort((a, b) => a.start.localeCompare(b.start)) }));
+    .map(([key, items]) => ({ key, items: items.sort((a, b) => (a.start ?? "").localeCompare(b.start ?? "")) }));
 }
 
 function CalendarView({ groups, legend }: { groups: Group[]; legend: LegendItem[] }) {
@@ -167,12 +167,12 @@ function CalendarView({ groups, legend }: { groups: Group[]; legend: LegendItem[
                               className="tag">Event</span></div>
                           <div className="calendar-event__body">
                             <span className="calendar-event__time">{event.time}</span>
-                            <h4>{event.title}</h4>
+                            <h4 title={event.title}>{event.title}</h4>
                             <p>
                               <svg>
                                 <use href="#i-pin"/>
                               </svg>
-                              {event.place}</p>
+                              <span title={event.place}>{event.place}</span></p>
                           </div>
                         </Link>
                     ))}

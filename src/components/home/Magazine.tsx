@@ -8,7 +8,7 @@ import MagazineSkeleton from "@/components/skeletons/MagazineSkeleton";
 import { magazineFeatured, magazineMore } from "@/data/home";
 import type { MagazineCard } from "@/data/home";
 import { getHomeMagazine, type HomeMagazineArticle } from "@/api/home";
-import { formatViews } from "@/lib/magazine";
+import { formatReadTime } from "@/lib/magazine";
 import { useApi } from "@/hooks/useApi";
 
 // cards carry a link and a category so API articles open their own page
@@ -20,7 +20,8 @@ const toCard = (a: HomeMagazineArticle): Card => ({
   text: a.summary ?? "",
   href: `/e-magazine/detail?slug=${encodeURIComponent(a.slug)}`,
   category: a.categories[0]?.name ?? "News",
-  meta: formatViews(a.views),
+  // reading_time when the API sends it, otherwise the number the API gives (views) shown as "min read"
+  meta: formatReadTime(a.reading_time ?? a.views),
 });
 
 const toStatic = (c: MagazineCard): Card => ({ ...c, href: "/e-magazine/detail", category: "News", meta: "5 min read" });
@@ -60,14 +61,14 @@ export default function Magazine() {
         ) : (
         <>
         <p className="magazine__label">Featured articles</p>
-        <div className="row g-4 mb-5 pb-4">
+        <div className="row g-4 mb-5 pb-2 pb-lg-4">
           {featured.map((item, i) => (
             <div className={i === 1 ? "d-none d-lg-flex col-lg-6" : "col-lg-6"} key={i}>
               <article className="magazine__featured">
                 <img className="article-img article-img--pink" src={item.img} alt="" />
                 <div className="magazine__body">
-                  <div className="article-meta"><span>{item.category}</span><span>{item.meta}</span></div>
-                  <h3 className="article-title">{item.title}</h3>
+                  <div className="article-meta"><span>{item.category}</span>{item.meta && <span>{item.meta}</span>}</div>
+                  <h3 className="article-title text-truncate-l2">{item.title}</h3>
                   <p className="article-text">{item.text}</p>
                   <hr className="divider-gradient" />
                   <Link className="link-arrow" href={item.href}>Read more <img src="/assets/images/arrow-line-dark.svg" alt="" /></Link>
@@ -91,7 +92,7 @@ export default function Magazine() {
               <Link className="card-v1" href={item.href}>
                 <img className="article-img" src={item.img} alt="" />
                 <div className="card-body">
-                  <div className="article-meta"><span>{item.category}</span><span>{item.meta}</span></div>
+                  <div className="article-meta"><span>{item.category}</span>{item.meta && <span>{item.meta}</span>}</div>
                   <h3 className="article-title">{item.title}</h3>
                   <p className="article-text">{item.text}</p>
                   <hr className="divider-gradient" />

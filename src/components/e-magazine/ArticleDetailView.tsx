@@ -15,6 +15,9 @@ import { useApi } from "@/hooks/useApi";
 
 const TONES: Tone[] = ["yellow", "green", "pink"];
 
+// "Family Savings & Exclusive Perks" offers slider – hidden for now, set to true to show it again
+const SHOW_OFFERS = false;
+
 // Loads GET /api/v1/magazines/{slug} and fills the whole article page.
 // Without a slug in the URL the static design page is shown.
 export default function ArticleDetailView({ slug }: { slug?: string }) {
@@ -38,7 +41,7 @@ export default function ArticleDetailView({ slug }: { slug?: string }) {
                 <ArticleBody />
                 <NewsletterBand />
                 <CategorySlider title="More From Family Life" eyebrow="Keep reading" items={relatedArticles} doodle={{ src: "/assets/images/book2.svg", side: "right" }} />
-                <Offers />
+                {SHOW_OFFERS && <Offers showMore={false} />}
             </>
         );
     }
@@ -55,13 +58,13 @@ export default function ArticleDetailView({ slug }: { slug?: string }) {
         );
     }
 
-    const { article, related } = data;
+    const { article, related, ads } = data;
     const category = article.categories[0]?.name;
 
     return (
         <>
             <div className="py-4"></div>
-            <ArticleBody article={article} eyebrow={`E-Magazine${category ? ` . ${category}` : ""}`} />
+            <ArticleBody article={article} ads={ads} eyebrow={`E-Magazine${category ? ` . ${category}` : ""}`} />
             <NewsletterBand />
             {related.length > 0 && (
                 <CategorySlider
@@ -71,7 +74,7 @@ export default function ArticleDetailView({ slug }: { slug?: string }) {
                     doodle={{ src: "/assets/images/book2.svg", side: "right" }}
                 />
             )}
-            <Offers />
+            {SHOW_OFFERS && <Offers showMore={false} />}
         </>
     );
 }

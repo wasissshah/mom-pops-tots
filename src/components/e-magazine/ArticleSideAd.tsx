@@ -1,5 +1,6 @@
 "use client";
 
+import AdMedia from "@/components/ui/AdMedia";
 import { getHomeAds, type HomeAd } from "@/api/home";
 import { useApi } from "@/hooks/useApi";
 
@@ -14,29 +15,27 @@ const staticAd: HomeAd = {
     media: null,
 };
 
-const logoUrl = (logo: HomeAd["logo"]) => (typeof logo === "string" ? logo : (logo?.url ?? null));
+const firstAd = (ads?: HomeAd[] | null) => [...(ads ?? [])].sort((a, b) => a.order - b.order)[0];
 
-// Tall advertisement banner that sits next to the article (first ad from the home ads API)
-export default function ArticleSideAd() {
+// Tall advertisement banner that sits next to the article.
+// Article pages pass the `ads` from GET /api/v1/magazines/{slug}; the static design page (no ads prop)
+// falls back to the home ads API.
+export default function ArticleSideAd({ ads }: { ads?: HomeAd[] }) {
+    if (ads) return <AdBanner ad={firstAd(ads)} />;
+    return <HomeAdFallback />;
+}
+
+function HomeAdFallback() {
     const { data: ads, error } = useApi(getHomeAds, "Article ad");
-    const ad = error ? staticAd : ads?.[0];
-    if (!ad) return null;
-    const logo = logoUrl(ad.logo);
-    const external = ad.url.startsWith("http");
+    return <AdBanner ad={error ? staticAd : firstAd(ads)} />;
+}
 
+function AdBanner({ ad }: { ad?: HomeAd }) {
+    if (!ad) return null;
+    // media_files (desktop) / mobile_files (767px and below); several images play as a slider
     return (
-        <aside className="emag-ad">
-            <a
-                className="emag-ad__banner"
-                href={ad.url}
-                style={ad.media?.url ? { backgroundImage: `url('${ad.media.url}')` } : undefined}
-                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            >
-                <span className="advertising__tag emag-ad__tag">Advertisement</span>
-                {logo && <img className="advertising__logo" src={logo} alt={ad.title} />}
-                <h2 className="emag-ad__title">{ad.title}</h2>
-                {ad.subtitle && <p className="emag-ad__text">{ad.subtitle}</p>}
-            </a>
+        <aside className="emag-ad d-inline-block">
+            <AdMedia ad={ad} className="emag-ad__banner" />
         </aside>
     );
 }

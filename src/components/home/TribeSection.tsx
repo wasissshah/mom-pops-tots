@@ -71,7 +71,7 @@ export default function TribeSection({
           nextClassName="tribe__next"
         >
           {items.map((item, i) => (
-            <a className="tribe__item" href="#" key={i}>
+            <a className="tribe__item" href={item.url} key={i}>
               <div className={`pebble-img pebble-img--${item.variant}${item.shape ? ` pebble-img--${item.shape}` : ""}`}><img src={item.img} alt="" /></div>
               <h3 className="tribe__title">{item.title}</h3>
               {showMeta && <h5 className="tribe__title date">Saturday, 18 2026</h5>}

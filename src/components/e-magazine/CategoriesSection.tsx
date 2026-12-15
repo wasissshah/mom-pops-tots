@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import DoodleSection from "@/components/ui/DoodleSection";
 import Skeleton from "@/components/ui/Skeleton";
@@ -14,12 +14,20 @@ import { toArticle } from "@/lib/magazine";
 const PER_PAGE = 12;
 const TONES: Tone[] = ["yellow", "green", "pink"];
 
-// "Explore categories": tabs = categories of the API, cards = GET /api/v1/magazines?category=<slug>
+const fetchArticles = () => getMagazines({ per_page: PER_PAGE }); // stable fn for useApi
+
+// "Explore categories": tabs = categories of the API. A tab scrolls down to that category's row (already loaded
+// below, id="category-<slug>") instead of changing the cards here; the cards are the latest articles of all categories.
 export default function CategoriesSection() {
-    const [active, setActive] = useState<string | null>(null); // category slug, null = all
+    const [active, setActive] = useState<string | null>(null); // category slug of the clicked tab, null = all
     const tabsApi = useApi(getEmagazineCategoryPage, "E-Magazine categories");
-    const fetchArticles = useCallback(() => getMagazines({ category: active ?? undefined, per_page: PER_PAGE }), [active]);
-    const list = useApi(fetchArticles, `E-Magazine articles ${active ?? "all"}`);
+    const list = useApi(fetchArticles, "E-Magazine articles");
+
+    function goTo(slug: string | null) {
+        setActive(slug);
+        if (slug) document.getElementById(`category-${slug}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        else window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
     const categories = (tabsApi.data?.categories ?? []).filter((c) => c.article_count > 0);
     const useStatic = !!tabsApi.error || !!list.error;
@@ -27,10 +35,9 @@ export default function CategoriesSection() {
         ? categoryFilters
         : [{ label: "All", value: null as string | null }, ...categories.map((c) => ({ label: c.name, value: c.slug as string | null }))];
 
-    const activeName = categories.find((c) => c.slug === active)?.name;
     const articles = useStatic
-        ? categoryArticles.filter((a) => !active || a.category === active).slice(0, PER_PAGE)
-        : (list.data ?? []).map((a, i) => toArticle(a, activeName ?? a.categories[0]?.name ?? "News", TONES[i % TONES.length]));
+        ? categoryArticles.slice(0, PER_PAGE)
+        : (list.data ?? []).map((a, i) => toArticle(a, a.categories[0]?.name ?? "News", TONES[i % TONES.length]));
     const loading = !useStatic && (tabsApi.loading || list.loading);
 
     return (
@@ -48,7 +55,7 @@ export default function CategoriesSection() {
                                       key={filter.label}
                                       type="button"
                                       className={`btn emag-filter ${active === filter.value ? "btn-primary btn-primary-md" : "btn-brand-outline"}`}
-                                      onClick={() => setActive(filter.value)}
+                                      onClick={() => goTo(filter.value)}
                                   >
                                       {filter.label}
                                   </button>

@@ -29,12 +29,12 @@ export default function ArticleCard({ article }: { article: Article }) {
                 <img src={article.img} alt="" />
                 <div className="card-v2__chips">
                     <span className={`tag${tagTone[article.tone]}`}>{article.category}</span>
-                    <span className="tag tag--white">{article.date}</span>
+                    {/*<span className="tag tag--white">{article.date}</span>*/}
                 </div>
             </div>
             <div className="card-v2__meta">
-                <span><UserIcon /><strong>{article.author}</strong></span>
-                <span><EyeIcon />{article.readTime}</span>
+                {/*<span><UserIcon /><strong>{article.author}</strong></span>*/}
+                {article.readTime && <span><EyeIcon />{article.readTime}</span>}
             </div>
             <h3 className="card-v2__title">{article.title}</h3>
             <p className="card-v2__text">{article.text}</p>

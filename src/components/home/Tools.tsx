@@ -10,7 +10,7 @@ const settings: Settings = {
   responsive: [
     { breakpoint: 1400, settings: { slidesToShow: 5, slidesToScroll: 5 } },
     { breakpoint: 992, settings: { slidesToShow: 3, slidesToScroll: 3 } },
-    { breakpoint: 576, settings: { slidesToShow: 2, slidesToScroll: 2 } },
+    { breakpoint: 576, settings: { slidesToShow: 1, slidesToScroll: 1 } },
   ],
 };
 

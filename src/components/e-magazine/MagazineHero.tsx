@@ -25,7 +25,7 @@ export default function MagazineHero() {
             ? staticHero
             : {
                   img: featured.cover_image?.url ?? staticHero.img,
-                  eyebrow: `E-Magazine${featured.categories[0] ? ` . ${featured.categories[0].name}` : ""}`,
+                  eyebrow: `${featured.categories[0] ? ` ${featured.categories[0].name}` : ""}`,
                   ...splitTitle(featured.title),
                   text: featured.summary ?? "",
                   author: featured.author?.name ?? "MPT",
@@ -55,7 +55,7 @@ export default function MagazineHero() {
                             <div className="emag-hero__body">
                                 <span className="emag-hero__eyebrow">{hero.eyebrow}</span>
                                 <h1 className="emag-hero__title">
-                                    <span className="emag-hero__line text-truncate">{hero.title}</span>
+                                    <span className="emag-hero__line">{hero.title}</span>
                                     <span className="emag-hero__highlight">{hero.highlight}</span>
                                 </h1>
                                 <p className="emag-hero__text text-truncate-l2">{hero.text}</p>
@@ -64,7 +64,7 @@ export default function MagazineHero() {
                                         <img src={hero.avatar} alt="" />
                                     </span>
                                     <strong>By {hero.author}</strong>
-                                    <span className="emag-hero__date">{hero.date}</span>
+                                    <span className="emag-hero__date d-none">{hero.date}</span>
                                 </div>
                                 <Link className="btn btn-primary" href={hero.href}>Read story</Link>
                             </div>

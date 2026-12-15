@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# FTP upload login and log (local only)
+ftp-settings.ini
+ftp-manifest.json
+
+# build output for FTP, screenshots and zip backups (never committed)
+/deploy/
+/ss/
+*.zip

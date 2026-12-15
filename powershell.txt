@@ -1,0 +1,12 @@
+npm.cmd run build
+Remove-Item -Recurse -Force deploy -ErrorAction SilentlyContinue
+Copy-Item -Recurse .next\standalone deploy
+Copy-Item -Recurse .next\static deploy\.next\static
+Copy-Item -Recurse public deploy\public
+Set-Content deploy\app.js "require('./server.js');"
+
+
+Then 
+
+
+touch /home/momspopstots/public_html/uat.momspopstots.com/tmp/restart.txt

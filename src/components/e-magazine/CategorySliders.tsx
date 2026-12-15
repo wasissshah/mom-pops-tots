@@ -38,6 +38,9 @@ const staticRows = [
     { title: "Family Life", slug: "family-life", items: familyLifeArticles },
 ];
 
+// "Our Recommendations" (reviews) band – hidden for now, kept for later: set to true to show it
+const SHOW_RECOMMENDATIONS = false;
+
 // One slider per category of the API. The Recommendations band sits after the second row.
 export default function CategorySliders() {
     const { data, loading, error } = useApi(getEmagazineCategoryPage, "E-Magazine category sliders");
@@ -70,14 +73,14 @@ export default function CategorySliders() {
             {rows.map((row, i) => (
                 <Fragment key={row.title}>
                     <CategorySlider title={row.title} slug={row.slug} items={row.items} doodle={DOODLES[i % DOODLES.length]} />
-                    {i === 1 && (
+                    {SHOW_RECOMMENDATIONS && i === 1 && (
                         <div className="wave top bottom">
                             <Recommendations />
                         </div>
                     )}
                 </Fragment>
             ))}
-            {rows.length < 2 && (
+            {SHOW_RECOMMENDATIONS && rows.length < 2 && (
                 <div className="emag-wave">
                     <Recommendations />
                 </div>

@@ -18,7 +18,7 @@ const settings: Settings = {
     slidesToShow: 4,
     infinite: false,
     responsive: [
-        { breakpoint: 1400, settings: { slidesToShow: 3, slidesToScroll: 1 } },
+        { breakpoint: 1600, settings: { slidesToShow: 3, slidesToScroll: 1 } },
         { breakpoint: 992, settings: { slidesToShow: 2, slidesToScroll: 1 } },
         { breakpoint: 767, settings: { slidesToShow: 1, slidesToScroll: 1 } },
     ],

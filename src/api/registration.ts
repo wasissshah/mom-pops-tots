@@ -9,8 +9,8 @@ export type RegistrationPayload = {
   city_id: number | null;
   relationship: string; // "mother" | "father" | "guardian"
   children: { name: string; age: number | null }[];
-  adults: { name: string; age: number | null }[];
-  // chosen sessions: one per activity (activity id + date + start time)
+  adults: number; // how many adults are coming (their names and ages are not collected)
+  // chosen sessions (activity id + date + start time); several per day are allowed
   sessions: { activity_id: number; date: string; start: string }[];
   website: string; // honeypot: must stay empty
 };

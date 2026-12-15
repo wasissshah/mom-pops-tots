@@ -26,6 +26,9 @@ type PhoneFieldProps = {
   placeholder?: string;
   maxLength?: number;
   className?: string; // class of the input (keeps the page's own input design)
+  id?: string;
+  name?: string;
+  countryCode?: string; // ISO code (e.g. "AE"): selects that country whenever it changes, the user can still change it
   "aria-label"?: string;
 };
 
@@ -38,12 +41,27 @@ export default function PhoneField({
   placeholder = "5X XXX XXXX",
   maxLength = 12,
   className = "form-control",
+  id,
+  name,
+  countryCode,
   "aria-label": ariaLabel = "Phone number",
 }: PhoneFieldProps) {
-  const [country, setCountry] = useState<Country>(COUNTRIES[0]);
+  const [country, setCountry] = useState<Country>(COUNTRIES.find((c) => c.code === countryCode) ?? COUNTRIES[0]);
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
+
+  // follow the countryCode prop (e.g. the country of the chosen city)
+  const onCountryChangeRef = useRef(onCountryChange);
+  useEffect(() => {
+    onCountryChangeRef.current = onCountryChange;
+  }, [onCountryChange]);
+  useEffect(() => {
+    const next = COUNTRIES.find((c) => c.code === countryCode);
+    if (!next) return;
+    setCountry(next);
+    onCountryChangeRef.current?.(next);
+  }, [countryCode]);
 
   // close on outside click / Escape
   useEffect(() => {
@@ -71,6 +89,8 @@ export default function PhoneField({
     <div className="phone-field" ref={rootRef}>
       <SafeInput
         className={className}
+        id={id}
+        name={name}
         type="tel"
         inputMode="tel"
         autoComplete="tel-national"
@@ -106,6 +126,7 @@ export default function PhoneField({
             data-lpignore="true"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && e.preventDefault()} // inside a form: Enter must not submit it
           />
           <ul className="phone-field__list" role="listbox" aria-label="Select country">
             {COUNTRIES.filter((c) => {

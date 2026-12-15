@@ -36,13 +36,15 @@ export default function EventBanner({ event, sm }: { event: BannerEvent; sm?: bo
       <div className="right">
         <h3 className="title month">{month}</h3>
         <h3 className="title date">{range.replace(/ /g, "")}</h3>
-        <p className="location text-uppercase">{place}</p>
+        <p className="location text-uppercase text-truncate-l2">{place}</p>
       </div>
 
       <div
         className="page-banner__wrapper"
-        style={{ backgroundImage: `url('${event.cover_image ?? "/assets/images/event-banner.jpg"}')` }}
+        // style={{ backgroundImage: `url('${event.cover_image ?? "/assets/images/event-banner.jpg"}')` }}
       >
+          {/* same fallback as the background style above when the event has no cover image */}
+          <img className="img-fluid w-100" src={event.cover_image ?? "/assets/images/event-banner.jpg"} alt=""/>
         <h1 className="page-banner__title">{renderTitle(event.title)}</h1>
         {!sm && (
           <div className="page-banner__bar">
@@ -56,7 +58,7 @@ export default function EventBanner({ event, sm }: { event: BannerEvent; sm?: bo
                   <h2>{event.title}</h2>
                   <p><svg><use href="#i-pin" /></svg> {[event.venue.name, event.venue.address].filter(Boolean).join(", ")}</p>
                 </div>
-                <Link className="btn btn-primary" href={`/event-detail?id=${event.id}`}>Buy tickets</Link>
+                <Link className="btn btn-primary" href={`/event-detail?id=${event.id}`}>Register Here</Link>
               </div>
             </div>
           </div>

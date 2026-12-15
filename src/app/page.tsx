@@ -17,6 +17,9 @@ import SocialFeed from "@/components/home/SocialFeed";
 import Connect from "@/components/home/Connect";
 import { tribeItems } from "@/data/home";
 
+// set to true to show the "Family Savings & Exclusive Perks" offers slider again
+const SHOW_OFFERS = false;
+
 export default function Home() {
   return (
     <>
@@ -25,7 +28,7 @@ export default function Home() {
         <Hero />
         <Advertising />
         <TribeSection
-          items={tribeItems}
+              items={tribeItems}
           doodles={[
             { src: "/assets/images/bird.svg", className: "tribe__doodle--bird" },
             { src: "/assets/images/camera.svg", className: "tribe__doodle--camera" },
@@ -35,15 +38,16 @@ export default function Home() {
         />
         <EventsSection />
         <Magazine />
-        <Offers autoplay />
-        <Community />
-        <Directory />
-        <Recommendations autoplay />
-        <Podcasts autoplay />
-        <Vote />
+        {/* "Family Savings & Exclusive Perks" – hidden for now, kept for later */}
+        {SHOW_OFFERS && <Offers autoplay showMore={false} />}
+        {/*<Community />*/}
+        {/*<Directory />*/}
+        {/*<Recommendations autoplay />*/}
+        {/*<Podcasts autoplay />*/}
+        {/*<Vote />*/}
         <Advertising withDoodle />
-        <Knowledge />
-        <Tools />
+        {/*<Knowledge />*/}
+        {/*<Tools />*/}
         <SocialFeed />
         <Connect />
       </main>

@@ -27,7 +27,8 @@ function toFeatured(event: HomeEvent): WithId<FeaturedEvent> {
     date: `${weekday}<br>${monthYear}`,
     title: event.title,
     text: event.excerpt,
-    time: first ? `${formatTime(first.start)} - ${formatTime(first.end)}` : "",
+    // start - end; either may be missing in the API, then only the one that exists is shown
+    time: first ? [formatTime(first.start), formatTime(first.end)].filter(Boolean).join(" - ") : "",
     place: event.venue.name,
   };
 }
@@ -46,20 +47,23 @@ function toListItem(event: HomeEvent): WithId<EventListItem> {
 
 export default function EventsSection() {
   const { data: section, loading } = useApi(getHomeEvents, "Events");
-  const [typeId, setTypeId] = useState(""); // selected "Select Type" value ("" = all)
-  const [tag, setTag] = useState(""); // selected "Filter" value ("" = all)
+  const [reg, setReg] = useState<"" | "open" | "closed">(""); // first dropdown: registration status, "" = all
+  const [typeId, setTypeId] = useState(""); // second dropdown: event type id, "" = all
 
   const events = section?.items ?? [];
-  const types = section?.filters.types ?? [];
-  // The API's tag counts cover every event in the system; count only the events loaded here
-  // so the number in the dropdown matches the cards, and hide tags with no loaded event.
-  const tags = (section?.filters.tags ?? [])
-    .map((t) => ({ ...t, count: events.filter((e) => e.tags.includes(t.name)).length }))
-    .filter((t) => t.count > 0);
+  // type options come from the loaded events (with how many events use each), same as the events page
+  const typeOptions = new Map<number, { name: string; count: number }>();
+  events.forEach((e) => {
+    e.types.forEach((t) => typeOptions.set(t.id, { name: t.name, count: (typeOptions.get(t.id)?.count ?? 0) + 1 }));
+  });
+  const types = [...typeOptions].sort((a, b) => a[1].name.localeCompare(b[1].name));
+
+  const openCount = events.filter((e) => e.registration_open).length;
+  const closedCount = events.length - openCount;
 
   // dropdown filters work on the events returned by the API
   const filtered = events.filter(
-    (e) => (!typeId || e.types.some((t) => String(t.id) === typeId)) && (!tag || e.tags.includes(tag)),
+    (e) => (!reg || e.registration_open === (reg === "open")) && (!typeId || e.types.some((t) => String(t.id) === typeId)),
   );
 
   // API events when loaded; on failure (error is logged by useApi) fall back to the static design
@@ -85,42 +89,41 @@ export default function EventsSection() {
           ) : (
             <>
               <Select2
-                key={`types-${types.length}`}
+                key={`reg-${events.length}`}
                 className="select-outline"
                 data-placeholder="Select Type"
-                aria-label="Select type"
+                aria-label="Registration status"
                 defaultValue=""
-                onValueChange={(v) => setTypeId(v === "all" ? "" : v)}
+                onValueChange={(v) => setReg(v === "open" || v === "closed" ? v : "")}
               >
                 <option />
-                {types.length ? (
+                {hasApi ? (
                   <>
-                    <option value="all">All types</option>
-                    {types.map((t) => (
-                      <option value={t.id} key={t.id}>{t.name}</option>
-                    ))}
+                    <option value="all">All events</option>
+                    <option value="open">Registration Open ({openCount})</option>
+                    <option value="closed">Registration Closed ({closedCount})</option>
                   </>
                 ) : (
                   <>
-                    <option>Events</option>
-                    <option>Exhibitions</option>
+                    <option>Registration Open</option>
+                    <option>Registration Closed</option>
                   </>
                 )}
               </Select2>
               <Select2
-                key={`tags-${tags.length}`}
+                key={`filter-${types.length}`}
                 className="select-outline select-outline--filter"
                 data-placeholder="Filter"
                 aria-label="Filter"
                 defaultValue=""
-                onValueChange={(v) => setTag(v === "all" ? "" : v)}
+                onValueChange={(v) => setTypeId(v === "all" ? "" : v)}
               >
                 <option />
-                {tags.length ? (
+                {hasApi ? (
                   <>
                     <option value="all">All</option>
-                    {tags.map((t) => (
-                      <option value={t.name} key={t.id}>{t.name} ({t.count})</option>
+                    {types.map(([id, t]) => (
+                      <option value={id} key={id}>{t.name} ({t.count})</option>
                     ))}
                   </>
                 ) : (

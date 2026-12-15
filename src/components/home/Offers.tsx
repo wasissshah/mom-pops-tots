@@ -9,7 +9,8 @@ const settings: Settings = {
   responsive: [{ breakpoint: 992, settings: { slidesToShow: 1, slidesToScroll: 1 } }],
 };
 
-export default function Offers({ autoplay = true }: { autoplay?: boolean }) {
+// showMore: the "View more offers" button under the slider (hidden on the homepage for now)
+export default function Offers({ autoplay = true, showMore = true }: { autoplay?: boolean; showMore?: boolean }) {
   return (
     <DoodleSection className="offers">
       <img className="doodle offers__doodle offers__doodle--card" src="/assets/images/card.svg" alt="" />
@@ -46,9 +47,11 @@ export default function Offers({ autoplay = true }: { autoplay?: boolean }) {
           ))}
         </CardsCarousel>
 
-        <div className="text-center mt-3 mt-md-4">
-          <a className="btn btn-primary btn-primary--green" href="#">View more offers</a>
-        </div>
+        {showMore && (
+          <div className="text-center mt-3 mt-md-4">
+            <a className="btn btn-primary btn-primary--green" href="#">View more offers</a>
+          </div>
+        )}
       </div>
     </DoodleSection>
   );

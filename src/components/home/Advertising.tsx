@@ -4,6 +4,7 @@ import DoodleSection from "@/components/ui/DoodleSection";
 import AdvertisingSkeleton from "@/components/skeletons/AdvertisingSkeleton";
 import { getHomeAds, type HomeAd } from "@/api/home";
 import { useApi } from "@/hooks/useApi";
+import AdMedia from "@/components/ui/AdMedia";
 
 type AdvertisingProps = {
   withDoodle?: boolean;
@@ -20,8 +21,6 @@ const staticAd: HomeAd = {
   media: null,
 };
 
-const logoUrl = (logo: HomeAd["logo"]) => (typeof logo === "string" ? logo : (logo?.url ?? null));
-
 export default function Advertising({ withDoodle }: AdvertisingProps) {
   const { data: ads, loading, error } = useApi(getHomeAds, "Advertising");
 
@@ -36,29 +35,16 @@ export default function Advertising({ withDoodle }: AdvertisingProps) {
     return null; // API worked but there are no ads
   } else {
     content = (
-      <div className="container">
-        <div className="row g-4">
-          {list.map((ad) => {
-            const logo = logoUrl(ad.logo);
-            const external = ad.url.startsWith("http");
-            return (
-              <div className={two ? "col-lg-6" : "col-12"} key={ad.id}>
-                <a
-                  className={`advertising__banner${two ? " advertising__banner--half" : ""}`}
-                  href={ad.url}
-                  style={ad.media?.url ? { backgroundImage: `url('${ad.media.url}')` } : undefined}
-                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                >
-                  {logo && <img className="advertising__logo" src={logo} alt={ad.title} />}
-                  <span className="advertising__tag">Advertisement</span>
-                  <h2 className="advertising__title">{ad.title}</h2>
-                  {ad.subtitle && <p className="advertising__text">{ad.subtitle}</p>}
-                </a>
-              </div>
-            );
-          })}
+        <div className="container">
+          <div className="row g-4">
+            {list.map((ad) => (
+                <div className={two ? "col-lg-6" : "col-12"} key={ad.id}>
+                  {/* media_files (desktop) / mobile_files (767px and below); several images play as a slider */}
+                  <AdMedia ad={ad} className={`advertising__banner${two ? " advertising__banner--half" : ""}`} />
+                </div>
+            ))}
+          </div>
         </div>
-      </div>
     );
   }
 
@@ -67,9 +53,9 @@ export default function Advertising({ withDoodle }: AdvertisingProps) {
   }
 
   return (
-    <DoodleSection className="advertising">
-      <img className="doodle advertising__doodle advertising__doodle--star" src="/assets/images/star.svg" alt="" />
-      {content}
-    </DoodleSection>
+      <DoodleSection className="advertising">
+        <img className="doodle advertising__doodle advertising__doodle--star" src="/assets/images/star.svg" alt="" />
+        {content}
+      </DoodleSection>
   );
 }

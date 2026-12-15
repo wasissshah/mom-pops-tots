@@ -5,7 +5,7 @@ import SlickSlider from "react-slick";
 import type { Settings } from "react-slick";
 import type { ReactNode } from "react";
 import { heroArticles, heroSlides } from "@/data/home";
-import { getHomeBanners, type HomeBanner } from "@/api/home";
+import { getHomeBanners, type BannerButton, type HomeBanner } from "@/api/home";
 import { useApi } from "@/hooks/useApi";
 import HeroSkeleton from "@/components/skeletons/HeroSkeleton";
 
@@ -17,7 +17,11 @@ type Slide = {
   text: ReactNode;
   doodles: { src: string; className: string }[];
   showCards: boolean;
+  button: BannerButton | null; // hidden when null
 };
+
+// labels of the static design slides (shown only when the API fails)
+const STATIC_BUTTONS = ["View all events", "View All Podcasts", "Attend Event"];
 
 // Like the static design: two lines (break before the last two words) with the last word highlighted
 // ("Stay Informed and <br>be <span>Inspired</span>").
@@ -59,9 +63,14 @@ function bannerToSlide(banner: HomeBanner, i: number): Slide {
     eyebrow: banner.subtitle ?? "",
     title: renderTitle(banner.title),
     text: banner.description ?? "",
-    // API doodles are null for now -> keep design doodles
-    doodles: fallback.doodles,
+    // the banner's two doodle slots go to the design's two positions; an empty slot keeps the design doodle
+    doodles: fallback.doodles.map((design, slot) => {
+      const url = banner.doodles?.[slot]?.url;
+      return url ? { src: url, className: design.className } : design;
+    }),
     showCards: fallback.showCards,
+    // from the admin's "Button" fields; a button without text or link is not shown
+    button: banner.button?.text && banner.button?.url ? banner.button : null,
   };
 }
 
@@ -74,12 +83,14 @@ const settings: Settings = {
 export default function Hero() {
   const sliderRef = useRef<SlickSlider>(null);
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(false); // only the play/pause button stops it, hover does not
   const [tick, setTick] = useState(0);
   const { data: banners, loading } = useApi(getHomeBanners, "Hero banners");
 
   // API slides when loaded; on failure (error is logged by useApi) fall back to the static design
-  const slides: Slide[] = banners?.length ? banners.map(bannerToSlide) : (heroSlides as Slide[]);
+  const slides: Slide[] = banners?.length
+    ? banners.map(bannerToSlide)
+    : (heroSlides as Omit<Slide, "button">[]).map((s, i) => ({ ...s, button: { text: STATIC_BUTTONS[i % STATIC_BUTTONS.length], url: "#" } }));
 
   if (loading) return <HeroSkeleton />;
 
@@ -126,7 +137,7 @@ export default function Hero() {
                           }
                           key={j}
                         >
-                          <a className="article-card" href="#">
+                          <a className="article-card" href={article.url}>
                             <div className="pebble-img article-card__img"><img src={article.img} alt="" /></div>
                             <div>
                               <div className="article-meta"><span>News</span><span>5 min read</span></div>
@@ -138,9 +149,11 @@ export default function Hero() {
                     </div>
                   </div>
                 )}
-                <div className="text-center bottom-btn-area">
-                  <button className="btn btn-primary" type="button">{['View all articles', 'View All Podcasts', 'Attend Event'][i]}</button>
-                </div>
+                {slide.button && (
+                  <div className="text-center bottom-btn-area">
+                    <a className="btn btn-primary" href={slide.button.url}>{slide.button.text}</a>
+                  </div>
+                )}
               </div>
             </div>
             </div>

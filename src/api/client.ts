@@ -1,4 +1,5 @@
 import { getLang, isLocalizedPath } from "@/lib/locale";
+import { trackRequest } from "@/lib/apiActivity";
 
 // Shared API helpers used by every API file.
 // Calls go through the Next.js route at /mpt-api (src/app/mpt-api/[...path]/route.ts),
@@ -36,7 +37,8 @@ export async function apiGet<T>(path: string, params?: Params): Promise<T> {
   });
   const url = `${API_BASE_URL}${path}${qs.toString() ? `?${qs}` : ""}`;
 
-  const res = await fetch(url, { headers: { Accept: "application/json" } });
+  // only page data (GET) is tracked, form submits must not bring the full-page preloader back
+  const res = await trackRequest(fetch(url, { headers: { Accept: "application/json" } }));
   if (!res.ok) throw new ApiError(res.status, path);
   return res.json();
 }

@@ -1,3 +1,4 @@
+import Script from "next/script";
 import DoodleSection from "@/components/ui/DoodleSection";
 
 export default function SocialFeed() {
@@ -12,16 +13,18 @@ export default function SocialFeed() {
           </div>
 
           <div className="d-flex gap-2">
-            <a className="social-pebble social-pebble--pink" href="#" aria-label="Instagram"><img src="/assets/images/instagram.svg" alt="" width={20} height={20} /></a>
-            <a className="social-pebble social-pebble--blue" href="#" aria-label="Facebook"><img src="/assets/images/facebook.svg" alt="" width={20} height={20} /></a>
-            <a className="social-pebble social-pebble--green" href="#" aria-label="WhatsApp"><img src="/assets/images/whatsapp.svg" alt="" width={20} height={20} /></a>
-            <a className="social-pebble social-pebble--yellow" href="#" aria-label="Linkedin"><img src="/assets/images/linkedin.svg" alt="" width={20} height={20} /></a>
+            <a className="social-pebble social-pebble--pink" href="https://www.instagram.com/momspopstots" aria-label="Instagram" target="_blank"><img src="/assets/images/instagram.svg" alt="" width={20} height={20} /></a>
+            <a className="social-pebble social-pebble--blue" href="https://www.facebook.com/profile.php?id=61586565530340" aria-label="Facebook" target="_blank"><img src="/assets/images/facebook.svg" alt="" width={20} height={20} /></a>
+            <a className="social-pebble social-pebble--green" href="https://chat.whatsapp.com/HaNgqGUfrH1LaOrak1SJhD" aria-label="WhatsApp" target="_blank"><img src="/assets/images/whatsapp.svg" alt="" width={20} height={20} /></a>
+            <a className="social-pebble social-pebble--yellow" href="https://www.linkedin.com/company/moms-pops-tots/" aria-label="Linkedin" target="_blank"><img src="/assets/images/linkedin.svg" alt="" width={20} height={20} /></a>
           </div>
         </div>
 
+        {/* Instagram feed (Elfsight widget): the script finds this div by its class and fills it */}
         <div className="social-feed__embed">
-          <iframe src="about:blank" title="Instagram feed placeholder" loading="lazy" />
+          <div className="elfsight-app-d5bee518-c67d-4935-a768-ff6c74708d62" data-elfsight-app-lazy />
         </div>
+        <Script src="https://elfsightcdn.com/platform.js" strategy="afterInteractive" />
       </div>
     </DoodleSection>
   );

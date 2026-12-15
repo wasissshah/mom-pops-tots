@@ -2,11 +2,11 @@ import { featureItems } from "@/data/home";
 
 export default function WhyEvents() {
   return (
-    <section className="why-events mb-5">
+    <section className="why-events why-events--plain mb-5">
       <div className="container">
         <div className="row align-items-center g-4">
           <div className="col-lg-6">
-            <span className="section-eyebrow d-block">Why families love MPT Events Ayeda</span>
+            <span className="section-eyebrow d-block">Why families love MPT Events</span>
             <h2 className="why-events__title">
               Nurturing Young Hearts, Growing Little Explorers with <span>Big Dreams.</span>
             </h2>
@@ -15,7 +15,6 @@ export default function WhyEvents() {
               Through playful activities, colorful visuals, and guided lessons, children learn at their own pace
               while building confidence and curiosity every day.
             </p>
-            <a className="btn btn-primary" href="#">Learn more</a>
           </div>
           <div className="col-lg-6">
             <div className="row g-5">

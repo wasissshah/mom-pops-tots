@@ -27,7 +27,7 @@ const settings: Settings = {
 // One "E-Magazine / <category>" row: title, 4 article cards in a slider and a View more button
 export default function CategorySlider({ title, items, eyebrow = "E-Magazine", doodle, ctaLabel = "View more", slug }: CategorySliderProps) {
     return (
-        <DoodleSection className={`emag-section${slug ? ` emag-section--${slug}` : ""}`}>
+        <DoodleSection id={slug ? `category-${slug}` : undefined} className={`emag-section${slug ? ` emag-section--${slug}` : ""}`}>
             {doodle && (
                 <img className={`doodle emag-section__doodle emag-section__doodle--${doodle.side}`} src={doodle.src} alt="" style={doodle.width ? ({ "--doodle-w": `${doodle.width}px` } as CSSProperties) : undefined} />
             )}

@@ -1,0 +1,168 @@
+// ==========================================================================
+// Coming soon modal (opens from any link with href="#coming-soon", e.g. Podcasts)
+// Paste at the VERY BOTTOM of style.scss, at top level (NOT inside main { }).
+// ==========================================================================
+.coming-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(2px);
+  animation: coming-fade 0.25s ease;
+  &__box {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    min-height: min(640px, 70vh);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    border-radius: 90px 40px 90px 90px;
+    background: linear-gradient(180deg, #fffdf6 0%, $cream 100%);
+    box-shadow: 0 24px 70px rgba($blue, 0.18);
+    animation: coming-pop 0.3s ease;
+  }
+  &__close {
+    position: absolute;
+    top: -18px;
+    right: -20px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 82px;
+    height: 95px;
+    padding: 0;
+    border: 0;
+    background: url("../images/icon-bg.svg") center/cover no-repeat;
+    transition: transform 0.2s;
+    &:hover,
+    &:focus-visible {
+      transform: rotate(-6deg) scale(1.06);
+      outline: 0;
+    }
+    svg {
+      width: 38px;
+      height: 38px;
+    }
+  }
+  &__doodle {
+    position: absolute;
+    pointer-events: none;
+    &--sun {
+      top: 48px;
+      left: 60px;
+      width: clamp(70px, 10.2%, 125px);
+    }
+    &--bird {
+      right: 118px;
+      bottom: 72px;
+      width: clamp(80px, 11%, 134px);
+    }
+  }
+  &__body {
+    position: relative;
+    max-width: 860px;
+    text-align: center;
+  }
+  &__eyebrow {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: $pink;
+    font-size: clamp(1.125rem, 1.56vw, 1.875rem);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  &__title {
+    margin-bottom: 1.25rem;
+    color: $blue-dark;
+    font-size: clamp(1.8rem, 4.4vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    span {
+      color: $pink;
+    }
+  }
+  &__lead {
+    margin-bottom: 1.25rem;
+    color: $blue-dark;
+    font-size: clamp(1rem, 1.5vw, 1.75rem);
+    font-weight: 700;
+  }
+  &__text {
+    max-width: 34rem;
+    margin: 0 auto 1.75rem;
+    color: $blue-dark;
+    font-size: clamp(0.9375rem, 1.1vw, 1.3rem);
+    line-height: 1.5;
+  }
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-width: 19rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  &__wa img {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+  }
+}
+@keyframes coming-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes coming-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+@media (max-width: 767px) {
+  .coming-modal {
+    &__box {
+      border-radius: 50px 30px 50px 50px;
+      padding: 3.5rem 1.25rem 2.5rem;
+    }
+    &__close {
+      top: -16px;
+      right: -6px;
+      width: 52px;
+      height: 60px;
+      svg {
+        width: 25px;
+        height: 25px;
+      }
+    }
+    &__doodle--sun {
+      top: 22px;
+      left: 18px;
+      width: 56px;
+    }
+    &__doodle--bird {
+      right: 14px;
+      bottom: 12px;
+      width: 64px;
+    }
+    &__title {
+      margin-bottom: .5rem;
+    }
+    &__btn {
+      min-width: 0;
+      width: 100%;
+    }
+  }
+}
+

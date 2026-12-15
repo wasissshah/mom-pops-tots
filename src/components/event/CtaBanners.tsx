@@ -27,7 +27,7 @@ export default function CtaBanners() {
             <button className="btn btn-primary btn-primary--green" type="submit">Sign up now</button>
           </form>
         </div>
-        <div className="cta-banner cta-banner--pink">
+        <div className="cta-banner cta-banner--pink d-none">
           <div className="cta-banner__copy">
             <h2>Want to list your family event here?</h2>
             <p>Speak to our team for more information.</p>

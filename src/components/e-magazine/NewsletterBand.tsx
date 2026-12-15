@@ -9,7 +9,7 @@ export default function NewsletterBand({ title = "Never miss any Article" }: { t
                 <form className="emag-newsletter__box" onSubmit={(e) => e.preventDefault()}>
                     <div className="emag-newsletter__body">
                         <h2 className="emag-newsletter__title">{title}</h2>
-                        <p className="emag-newsletter__text">New articles land in your inbox every Thursday - no spam, just good reads.</p>
+                        <p className="emag-newsletter__text">Subscribe here for up-to-date information from Moms Pops and Tots.</p>
                     </div>
                     <div className="emag-newsletter__form">
                         <SafeInput className="emag-newsletter__input" type="email" placeholder="Your email address" aria-label="Email address" />

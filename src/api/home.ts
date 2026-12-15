@@ -12,18 +12,24 @@ export type BannerMedia = {
   kind: "image" | "video";
   url: string;
   type: string;
-  width: number;
-  height: number;
+  width: number | null; // null for video
+  height: number | null;
 };
+
+export type BannerDoodle = { url: string; width: number; height: number };
 
 export type HomeBanner = {
   id: number;
   title: string;
   subtitle: string | null;
   description: string | null;
-  doodles: (string | null)[];
+  doodles: (BannerDoodle | null)[]; // always two slots, each an image or null
   media: BannerMedia | null;
+  button?: BannerButton | null; // null when "Show a button" is switched off in the admin
 };
+
+// call-to-action under a hero banner, set per banner in the admin
+export type BannerButton = { text: string; url: string };
 
 export type HomeEvent = EventItem;
 
@@ -35,7 +41,12 @@ export type HomeAd = {
   order: number;
   logo: string | { url: string } | null; // may be a plain url or an object with url
   media: { kind: string; url: string } | null; // banner background
+  mobile_media?: { kind: string; url: string } | null; // optional mobile banner background
+  media_files?: AdMediaFile[]; // several images → shown as a slider (desktop)
+  mobile_files?: AdMediaFile[]; // same for under 768px
 };
+
+export type AdMediaFile = { kind: string; url: string; type?: string; width?: number; height?: number; alt?: string | null };
 
 export type EventType = { id: number; name: string; description: string };
 export type EventTag = { id: number; name: string; count: number };
@@ -59,6 +70,7 @@ export type HomeMagazineArticle = {
   published_at: string | null;
   updated_at: string | null;
   views: number;
+  reading_time?: number | null; // minutes; the article detail sends it, list endpoints may not
 };
 
 // The whole "magazine" section: articles + category filter list + API path of the full list

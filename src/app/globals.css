@@ -8,6 +8,11 @@ body {
   overflow-x: hidden;
 }
 
+/* clip, not hidden: hidden makes body a scroll container, which breaks position: sticky inside the page */
+body {
+  overflow-x: clip;
+}
+
 body {
   min-height: 100%;
   display: flex;
@@ -86,7 +91,8 @@ main .events .thumbnails.thumbnails--grid > * {
 }
 
 /* ---------- Event cards: description limited to 2 lines ---------- */
-main .events .thumbnails--grid .card-v2__text {
+main .events .thumbnails--grid .card-v2__text,
+main .event-related .card-v2__text {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -275,7 +281,11 @@ main .tribe.s2 .tribe__item h3.tribe__title {
 
 /* phone input with a country dropdown inside (PhoneField) — the input keeps the page's own design */
 .phone-field { position: relative; flex: none; }
-main .cta .cta-banner__form .phone-field .form-control { padding-left: 7.6rem; }
+main .cta .cta-banner__form .phone-field .form-control,
+.register__form .phone-field .form-control,
+.connect-card .phone-field .form-control { padding-left: 7.6rem; }
+.register__form .phone-field,
+.connect-card .phone-field { width: 100%; }
 .phone-field__toggle {
   position: absolute; top: 0; bottom: 0; left: 1rem; z-index: 1;
   display: flex; align-items: center; gap: 0.4rem;
@@ -301,3 +311,41 @@ main .cta .cta-banner__form .phone-field .form-control { padding-left: 7.6rem; }
 .phone-field__list button:hover, .phone-field__list button.is-active { background: #e8f0de; }
 .phone-field__name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .phone-field__code { opacity: 0.7; }
+
+/* page-drawn dropdown (BrandSelect): the button keeps the .form-select look, the list reuses the phone panel */
+.brand-select { position: relative; }
+.brand-select__toggle {
+  display: flex; align-items: center; width: 100%;
+  text-align: left; cursor: pointer;
+}
+.brand-select__toggle > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.brand-select__placeholder { opacity: 0.6; }
+
+/* page preloader (Preloader.tsx): covers the whole screen until the page's API requests have loaded */
+.preloader {
+  position: fixed; inset: 0; z-index: 2000;
+  display: flex; align-items: center; justify-content: center;
+  width: 100vw; height: 100vh; height: 100dvh;
+  background: #fff;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.preloader--hide { opacity: 0; visibility: hidden; pointer-events: none; }
+.preloader__box { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.preloader__spinner {
+  width: 64px; height: 64px; border-radius: 50%;
+  border: 6px solid #eaf1df; border-top-color: #f57483; border-right-color: #ffd23d; border-bottom-color: #b0cc93;
+  animation: preloader-spin 0.9s linear infinite;
+}
+.preloader__text { color: #536c99; font-size: 1rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+@keyframes preloader-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .preloader__spinner { animation-duration: 3s; } }
+
+/* disabled brand button (e.g. "Registration closed"): greyed out and not clickable */
+.btn-primary:disabled {
+  opacity: 0.55; filter: grayscale(1); cursor: not-allowed; pointer-events: none;
+}
+
+/* ---------- E-Magazine: category rows keep a gap below the fixed header when a tab scrolls to them ---------- */
+main [id^="category-"] {
+  scroll-margin-top: 190px;
+}

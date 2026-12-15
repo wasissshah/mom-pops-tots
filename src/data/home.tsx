@@ -3,11 +3,12 @@ export type Article = {
   title: string;
   text?: string;
   tag?: string;
+  url?: string; // where the card links to (optional)
 };
 
 export const heroArticles: Article[] = [
-  { img: "/assets/images/img1.jpg", title: "Being Part of a Community Supports Children's Mental Health and Social Growth." },
-  { img: "/assets/images/img2.jpg", title: "Being Part of a Community Supports Children's Mental Health and Social Growth." },
+  { img: "https://uatadmin.momspopstots.com/assets/uploads/library/2026/11/6428a3d43ace8ec7a659758c7f2d551f.png", title: "Celebrating Movement and Family Fitness for the Dubai Fitness Challenge 30×30", url: "https://momspopstots.com/event-detail?id=18" },
+  { img: "https://uatadmin.momspopstots.com/assets/uploads/library/2026/11/250f02c4e3808eaa72abdc66de5e89fe.jpg", title: "The Winter Picnic: Two Days of Family Fun at Mohammed Bin Rashid Library, Dubai", url: "https://momspopstots.com/event-detail?id=20" },
 ];
 
 export const heroSlides = [
@@ -56,17 +57,14 @@ export type TribeItem = {
   date?: string; // event cards: date line, place and tag under the title
   place?: string;
   tag?: string;
+  url?: string; // where the card links to (optional)
 };
 
 export const tribeItems: TribeItem[] = [
-  { img: "/assets/images/img1.jpg", variant: "blue", shape: "s1", title: "Find Your Tribe Zone", text: "Connect with families sharing your culture and interests" },
-  { img: "/assets/images/img2.jpg", variant: "yellow", shape: "s1", title: "Start Your Journey", text: "Get curated guides based on your child's age or family phase" },
-  { img: "/assets/images/hero2.jpg", variant: "green", shape: "s2", title: "Claim Your Pack", text: "Access exclusive Sample Packs based on your family's needs" },
-  { img: "/assets/images/hero3.jpg", variant: "pink", shape: "s1", title: "Find Your Tribe Zone", text: "Connect with families sharing your culture and interests" },
-  { img: "/assets/images/img1.jpg", variant: "blue", shape: "s1", title: "Find Your Tribe Zone", text: "Connect with families sharing your culture and interests" },
-  { img: "/assets/images/img2.jpg", variant: "yellow", shape: "s1", title: "Start Your Journey", text: "Get curated guides based on your child's age or family phase" },
-  { img: "/assets/images/hero2.jpg", variant: "green", shape: "s2", title: "Claim Your Pack", text: "Access exclusive Sample Packs based on your family's needs" },
-  { img: "/assets/images/hero3.jpg", variant: "pink", shape: "s1", title: "Find Your Tribe Zone", text: "Connect with families sharing your culture and interests" },
+  { url: "https://chat.whatsapp.com/HaNgqGUfrH1LaOrak1SJhD", img: "/assets/images/img1.jpg", variant: "blue", shape: "s1", title: "Join Our WhatsApp Community", text: "Connect with like-minded parents, share experiences, and stay updated with everything happening in your community." },
+  { url: "https://momspopstots.com/event-detail?id=18", img: "/assets/images/img2.jpg", variant: "yellow", shape: "s1", title: "30x30 – Let's Get Moving!", text: "Make movement a family affair! Join us for 30x30 and discover exciting ways to stay active, have fun, and build healthy habits together." },
+  { url: "https://momspopstots.com/event-detail?id=20", img: "/assets/images/hero2.jpg", variant: "green", shape: "s2", title: "Winter Family Picnic", text: "Cooler days, happy faces, and beautiful memories! Join us for a fun-filled winter picnic with family activities, laughter, and opportunities to connect with other families." },
+  { url: "https://www.instagram.com/momspopstots", img: "/assets/images/hero3.jpg", variant: "pink", shape: "s1", title: "Follow Us on Instagram", text: "Be part of our everyday journey! Follow us for parenting inspiration, family activities, exciting events, community updates, and little moments that matter." },
 ];
 
 export const activityTribeItems: TribeItem[] = [

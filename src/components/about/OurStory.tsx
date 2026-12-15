@@ -4,9 +4,9 @@ import { aboutStory as story } from "@/data/about";
 export default function OurStory() {
     return (
         <DoodleSection className="about-story">
-            <img className="doodle about-story__doodle" src="/assets/images/pencil.svg" alt="" />
+            <img className="doodle about-story__doodle" src="/assets/images/pencil-green.svg" alt="" />
             <div className="container">
-                <div className="row align-items-start g-5">
+                <div className="row align-items-center g-5">
                     <div className="col-lg-5">
                         <div className="about-story__media">
                             <img src={story.img} alt="" />

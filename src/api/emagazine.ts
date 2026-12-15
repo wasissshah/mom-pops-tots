@@ -1,7 +1,7 @@
 // E-Magazine category page API — GET /api/v1/emagazine-category-article
 // One request returns the featured article, the slider and every category with its articles.
 import { apiGet, apiPost } from "./client";
-import type { HomeMagazineArticle } from "./home";
+import type { HomeAd, HomeMagazineArticle } from "./home";
 
 export type EmagazineCategory = {
   id: number;
@@ -37,7 +37,8 @@ export type MagazineArticleDetail = HomeMagazineArticle & {
   tag_list: string[];
 };
 
-export type MagazineArticlePage = { article: MagazineArticleDetail; related: HomeMagazineArticle[] };
+// `ads`: advertising banners targeted to this article page (shown in the side banner)
+export type MagazineArticlePage = { article: MagazineArticleDetail; related: HomeMagazineArticle[]; ads?: HomeAd[] };
 
 // GET /api/v1/magazines/{slug}: one article with its author and related reading
 export async function getMagazineArticle(slug: string): Promise<MagazineArticlePage> {
@@ -55,6 +56,7 @@ export function getEmagazineCategoryPage(): Promise<EmagazineCategoryPage> {
       per_category: 24,
       slider_limit: 12,
     }).then((json) => json.data);
+
     // forget it shortly after it settles so later visits fetch fresh data
     const forget = () => setTimeout(() => (categoryPageRequest = null), 2000);
     categoryPageRequest.then(forget, forget);

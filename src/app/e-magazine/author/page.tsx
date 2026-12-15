@@ -12,9 +12,9 @@ export default async function EMagazineAuthorPage({ searchParams }: { searchPara
             <SiteHeader />
             <main>
                 <AuthorView id={Number(id) || undefined} article={article} />
-                <div className="wave top">
-                    <Podcasts />
-                </div>
+                {/*<div className="wave top">*/}
+                {/*    <Podcasts />*/}
+                {/*</div>*/}
             </main>
             <SiteFooter />
         </>
