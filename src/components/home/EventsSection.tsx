@@ -5,9 +5,9 @@ import Link from "next/link";
 import DoodleSection from "@/components/ui/DoodleSection";
 import Skeleton from "@/components/ui/Skeleton";
 import Select2 from "@/components/ui/Select2";
-import { eventListItems as staticEventList, featuredEvent as staticFeatured } from "@/data/home";
 import type { EventListItem, FeaturedEvent } from "@/data/home";
 import { getHomeEvents, type HomeEvent } from "@/api/home";
+import { getEvents, type PastEventItem } from "@/api/events";
 import { useApi } from "@/hooks/useApi";
 import EventsSkeleton from "@/components/skeletons/EventsSkeleton";
 import { formatDay, formatTime, formatWeekdayMonth } from "@/lib/eventDate";
@@ -16,13 +16,18 @@ import { formatDay, formatTime, formatWeekdayMonth } from "@/lib/eventDate";
 type WithId<T> = T & { id?: number };
 const detailHref = (id?: number) => (id ? `/event-detail?id=${id}` : "/event-detail");
 
+// finished events come with the events list; shown only when there are no upcoming events
+const fetchPast = () => getEvents({ page: 1, per_page: 1 }).then((r) => r.pastEvents);
+// past event -> same shape as an upcoming one, dated by the day it took place
+const pastToEvent = (e: PastEventItem): HomeEvent => ({ ...e, next_date: e.last_date ?? "" });
+
 // API event -> shape used by the featured card
 function toFeatured(event: HomeEvent): WithId<FeaturedEvent> {
   const { weekday, monthYear } = formatWeekdayMonth(event.next_date);
   const first = event.dates[0];
   return {
     id: event.id,
-    img: event.cover_image ?? staticFeatured.img,
+    img: event.cover_image ?? "/assets/images/img1.jpg",
     day: formatDay(event.next_date),
     date: `${weekday}<br>${monthYear}`,
     title: event.title,
@@ -46,7 +51,8 @@ function toListItem(event: HomeEvent): WithId<EventListItem> {
 }
 
 export default function EventsSection() {
-  const { data: section, loading } = useApi(getHomeEvents, "Events");
+  const { data: section, loading: loadingUpcoming } = useApi(getHomeEvents, "Events");
+  const { data: past, loading: loadingPast } = useApi(fetchPast, "Past events");
   const [reg, setReg] = useState<"" | "open" | "closed">(""); // first dropdown: registration status, "" = all
   const [typeId, setTypeId] = useState(""); // second dropdown: event type id, "" = all
 
@@ -66,20 +72,26 @@ export default function EventsSection() {
     (e) => (!reg || e.registration_open === (reg === "open")) && (!typeId || e.types.some((t) => String(t.id) === typeId)),
   );
 
-  // API events when loaded; on failure (error is logged by useApi) fall back to the static design
+  // upcoming events from the API; when there are none, the past events are shown with a "Past Event" label
   const hasApi = events.length > 0;
-  const hasEvents = filtered.length > 0;
-  const featuredEvent: WithId<FeaturedEvent> = hasEvents ? toFeatured(filtered[0]) : staticFeatured; // first event = big card
-  const eventListItems: WithId<EventListItem>[] = hasEvents ? filtered.slice(1).map(toListItem) : staticEventList; // the rest = list
+  const pastEvents = (past ?? []).map(pastToEvent);
+  const showPast = !loadingUpcoming && !hasApi && pastEvents.length > 0;
+  const loading = loadingUpcoming || (!hasApi && loadingPast);
+  const shown = showPast ? pastEvents : filtered;
+  const hasEvents = shown.length > 0;
+  const featuredEvent: WithId<FeaturedEvent> | null = hasEvents ? toFeatured(shown[0]) : null; // first event = big card
+  const eventListItems: WithId<EventListItem>[] = shown.slice(1).map(toListItem); // the rest = list
+  const tagLabel = showPast ? "Past Event" : "Event";
 
   return (
     <DoodleSection className="events">
       <img className="doodle events__doodle events__doodle--clock" src="/assets/images/clock.svg" alt="" />
       <div className="container">
         <div className="text-center">
-          <span className="section-eyebrow d-block">Upcoming</span>
+          <span className="section-eyebrow d-block">{showPast ? "Past" : "Upcoming"}</span>
           <h2 className="section-title section-title--center">Events &amp; Exhibitions</h2>
         </div>
+        {(loading || hasApi) && (
         <div className="events__filters">
           {loading ? (
             <>
@@ -136,11 +148,14 @@ export default function EventsSection() {
             </>
           )}
         </div>
+        )}
 
         {loading ? (
           <EventsSkeleton />
-        ) : hasApi && !hasEvents ? (
-          <p className="text-center py-5">No events match this filter.</p>
+        ) : !featuredEvent ? (
+          <p className="text-center py-5 events__empty">
+            {hasApi ? "No events match this filter." : "There are no upcoming events right now. Please check back soon!"}
+          </p>
         ) : (
         <div className="row">
           <div className="col-lg-6">
@@ -148,21 +163,25 @@ export default function EventsSection() {
               <div className="event-feature__card">
                 <div className="event-feature__photo">
                   <img src={featuredEvent.img} alt="" />
-                  <span className="tag">Event</span>
+                  <span className="tag">{tagLabel}</span>
                 </div>
                 <div className="event-feature__bar">
                   <div className="event-date">
                     <strong>{featuredEvent.day}</strong>
                     <span dangerouslySetInnerHTML={{ __html: featuredEvent.date }} />
                   </div>
-                  <Link className="btn btn-primary" href={`${detailHref(featuredEvent.id)}#register`}>RSVP Now</Link>
+                  {showPast ? (
+                    <Link className="btn btn-primary" href={detailHref(featuredEvent.id)}>View Event</Link>
+                  ) : (
+                    <Link className="btn btn-primary" href={`${detailHref(featuredEvent.id)}#register`}>RSVP Now</Link>
+                  )}
                 </div>
               </div>
               <h3 className="event-feature__title">{featuredEvent.title}</h3>
               <p className="event-feature__text">{featuredEvent.text}</p>
               <hr className="divider-gradient" />
               <ul className="event-feature__meta">
-                <li><img src="/assets/images/clock-icon.svg" alt="" width={16} height={16} /> {featuredEvent.time}</li>
+                {featuredEvent.time && <li><img src="/assets/images/clock-icon.svg" alt="" width={16} height={16} /> {featuredEvent.time}</li>}
                 <li><img src="/assets/images/pin-icon.svg" alt="" width={16} height={16} /> {featuredEvent.place}</li>
               </ul>
             </article>
@@ -171,7 +190,7 @@ export default function EventsSection() {
             <div className="events__list">
               {eventListItems.map((item, i) => (
                   <Link className="event-item" href={detailHref(item.id)} key={i}>
-                    <div className="event-item__thumb"><img src={item.img} alt="" /><span className="tag">Event</span></div>
+                    <div className="event-item__thumb"><img src={item.img} alt="" /><span className="tag">{tagLabel}</span></div>
                     <div className="event-item__body">
                       <h4 className="event-item__title">{item.title}</h4>
                       <hr className="divider-gradient" />
