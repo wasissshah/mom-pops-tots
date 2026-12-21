@@ -40,7 +40,7 @@ export default function Home() {
         <Magazine />
         {/* "Family Savings & Exclusive Perks" – hidden for now, kept for later */}
         {SHOW_OFFERS && <Offers autoplay showMore={false} />}
-        {/*<Community />*/}
+        <Community />
         {/*<Directory />*/}
         {/*<Recommendations autoplay />*/}
         {/*<Podcasts autoplay />*/}

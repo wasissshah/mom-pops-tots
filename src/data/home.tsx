@@ -61,10 +61,10 @@ export type TribeItem = {
 };
 
 export const tribeItems: TribeItem[] = [
-  { url: "https://chat.whatsapp.com/HaNgqGUfrH1LaOrak1SJhD", img: "/assets/images/img1.jpg", variant: "blue", shape: "s1", title: "Join Our WhatsApp Community", text: "Connect with like-minded parents, share experiences, and stay updated with everything happening in your community." },
-  { url: "https://momspopstots.com/event-detail?id=18", img: "/assets/images/img2.jpg", variant: "yellow", shape: "s1", title: "30x30 – Let's Get Moving!", text: "Make movement a family affair! Join us for 30x30 and discover exciting ways to stay active, have fun, and build healthy habits together." },
-  { url: "https://momspopstots.com/event-detail?id=20", img: "/assets/images/hero2.jpg", variant: "green", shape: "s2", title: "Winter Family Picnic", text: "Cooler days, happy faces, and beautiful memories! Join us for a fun-filled winter picnic with family activities, laughter, and opportunities to connect with other families." },
-  { url: "https://www.instagram.com/momspopstots", img: "/assets/images/hero3.jpg", variant: "pink", shape: "s1", title: "Follow Us on Instagram", text: "Be part of our everyday journey! Follow us for parenting inspiration, family activities, exciting events, community updates, and little moments that matter." },
+  { url: "https://chat.whatsapp.com/HaNgqGUfrH1LaOrak1SJhD", img: "/assets/images/thumb1.png", variant: "blue", shape: "s1", title: "Join Our WhatsApp Community", text: "Connect with like-minded parents, share experiences, and stay updated with everything happening in your community." },
+  { url: "https://momspopstots.com/event-detail?id=18", img: "/assets/images/thumb2.png", variant: "yellow", shape: "s1", title: "30x30 – Let's Get Moving!", text: "Make movement a family affair! Join us for 30x30 and discover exciting ways to stay active, have fun, and build healthy habits together." },
+  { url: "https://momspopstots.com/event-detail?id=20", img: "/assets/images/thumb3.png", variant: "green", shape: "s2", title: "Winter Family Picnic", text: "Cooler days, happy faces, and beautiful memories! Join us for a fun-filled winter picnic with family activities, laughter, and opportunities to connect with other families." },
+  { url: "https://www.instagram.com/momspopstots", img: "/assets/images/thumb4.png", variant: "pink", shape: "s1", title: "Follow Us on Instagram", text: "Be part of our everyday journey! Follow us for parenting inspiration, family activities, exciting events, community updates, and little moments that matter." },
 ];
 
 export const activityTribeItems: TribeItem[] = [
